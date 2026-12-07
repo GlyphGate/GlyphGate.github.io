@@ -268,4 +268,13 @@
   renderBody();
   renderSettings();
   renderSwivel();
+
+  // fade the "this is a sample" toast after a few seconds so it never lingers over the tabs/topbar
+  var toast = document.getElementById('toast');
+  if (toast) {
+    setTimeout(function () {
+      toast.style.opacity = '0';
+      setTimeout(function () { toast.style.display = 'none'; }, 500);
+    }, 4000);
+  }
 })();
