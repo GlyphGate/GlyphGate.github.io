@@ -30,6 +30,9 @@
       // must be a real (if empty) object, never the bare {} the catch-all below returns.
       return json({ resolved: {}, source: {}, route: {}, dropped: [], cache_forecast: [], sent_last: null, diff_last: null, proposals: [], transport: 'demo' });
     }
+    // Metrics.vue reads `(await api('GET', '/api/flows/stats?...')).rows.length` unguarded — the
+    // generic {} catch-all below left `.rows` undefined, throwing "reading 'length'" (C14).
+    if (path.indexOf('/api/flows/stats') === 0) return json({ rows: [] });
     if (path === '/api/inspect/rules') return json({ rules: [] });
     if (path === '/api/settings/catalog') {
       // composer/model.ts#Catalog: ComposerHost reads `.composer.slots` unguarded once catalog is set,
