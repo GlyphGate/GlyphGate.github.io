@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../css/tokens.css?v=5" />
 <link rel="stylesheet" href="../css/site.css?v=6" />
 <link rel="stylesheet" href="carousel.css?v=3" />
+<link rel="stylesheet" href="timeline.css?v=1" />
 </head>
 <body>
 <nav class="site-nav">
@@ -31,8 +32,9 @@
 
   <div id="gcar-overview"></div>
   <script src="carousel.js?v=3"></script>
+  <script src="timeline.js?v=1"></script>
   <script>
-    GCar.mount(document.getElementById('gcar-overview'), [
+    var gcarOverview = GCar.mount(document.getElementById('gcar-overview'), [
       {
         img: 'img/thread-entries.jpg', alt: 'The thread view: a turn, assistant reply, thinking block and two tool calls.',
         title: 'thread — read it top to bottom', body: 'Every turn, thought and tool call, in the order it actually happened.',
@@ -68,6 +70,23 @@
         ]
       }
     ]);
+
+    var gtlOverview = GTimeline.mount({ href: 'overview.html', onJump: gcarOverview.show });
+    (function () {
+      var dots = document.querySelector('#gcar-overview .gcar-dots');
+      if (!dots) return;
+      var sync = function () {
+        var active = dots.querySelector('.gcar-dotbtn.active');
+        var idx = active ? Array.prototype.indexOf.call(dots.children, active) : 0;
+        gtlOverview.setCurrentStep(idx);
+      };
+      sync();
+      new MutationObserver(sync).observe(dots, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    })();
+    if (location.hash.indexOf('#s=') === 0) {
+      var sIdx = parseInt(location.hash.slice(3), 10);
+      if (!isNaN(sIdx)) gcarOverview.show(sIdx);
+    }
   </script>
 
   <p style="margin-top: var(--s6);">

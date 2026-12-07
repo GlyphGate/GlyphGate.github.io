@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../css/tokens.css?v=5" />
 <link rel="stylesheet" href="../css/site.css?v=6" />
 <link rel="stylesheet" href="carousel.css?v=3" />
+<link rel="stylesheet" href="timeline.css?v=1" />
 </head>
 <body>
 <nav class="site-nav">
@@ -31,8 +32,9 @@
 
   <div id="gcar-assertion"></div>
   <script src="carousel.js?v=3"></script>
+  <script src="timeline.js?v=1"></script>
   <script>
-    GCar.mount(document.getElementById('gcar-assertion'), [
+    var gcarAssertion = GCar.mount(document.getElementById('gcar-assertion'), [
       {
         img: 'img/thread-entries.jpg', alt: 'A turn, an assistant reply, a thinking entry and a tool call pair.',
         title: 'Turns, thinking, and a tool call pair', body: 'Four different entry kinds, back to back, each shown its own way.',
@@ -52,6 +54,23 @@
         ]
       }
     ]);
+
+    var gtlAssertion = GTimeline.mount({ href: 'assertion.html', onJump: gcarAssertion.show });
+    (function () {
+      var dots = document.querySelector('#gcar-assertion .gcar-dots');
+      if (!dots) return;
+      var sync = function () {
+        var active = dots.querySelector('.gcar-dotbtn.active');
+        var idx = active ? Array.prototype.indexOf.call(dots.children, active) : 0;
+        gtlAssertion.setCurrentStep(idx);
+      };
+      sync();
+      new MutationObserver(sync).observe(dots, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    })();
+    if (location.hash.indexOf('#s=') === 0) {
+      var sIdx = parseInt(location.hash.slice(3), 10);
+      if (!isNaN(sIdx)) gcarAssertion.show(sIdx);
+    }
   </script>
 
   <p style="margin-top: var(--s6);">

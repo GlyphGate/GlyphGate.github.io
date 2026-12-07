@@ -1,0 +1,153 @@
+/* Chapter/step rail for the guide carousel: desktop docks it beside the
+   content; mobile turns it into a dismissible overlay with a small handle
+   so it never competes with the carousel for width. */
+
+.gtl-rail {
+  position: fixed;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 12.5rem;
+  padding: 0.75rem 0.8rem;
+  background: var(--raised);
+  border: 1px solid var(--card-border-lit);
+  border-radius: var(--card-radius);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0.5rem 1.5rem var(--scrim);
+}
+
+.gtl-chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.3rem 0.4rem;
+  border-radius: calc(var(--card-radius) - 2px);
+}
+
+.gtl-chapter.active {
+  background: var(--wash-accent);
+}
+
+.gtl-label {
+  font-size: 0.78rem;
+  line-height: 1.25;
+  color: var(--dim);
+  text-decoration: none;
+}
+
+a.gtl-label:hover {
+  color: var(--text-strong);
+}
+
+.gtl-chapter.active .gtl-label {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.gtl-ticks {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.gtl-tick {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--line-strong);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.gtl-tick:hover {
+  transform: scale(1.3);
+}
+
+.gtl-chapter.active .gtl-tick {
+  background: var(--card-border-lit);
+}
+
+.gtl-chapter.active .gtl-tick.current {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--wash-accent);
+}
+
+/* Desktop: always docked, no handle/backdrop needed. */
+.gtl-handle,
+.gtl-backdrop {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .gtl-rail {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    transform: translateX(100%);
+    width: 11.5rem;
+    height: 100%;
+    border-radius: 0;
+    border-right: none;
+    border-top: none;
+    border-bottom: none;
+    justify-content: center;
+    transition: transform 0.25s ease;
+    touch-action: pan-y;
+  }
+
+  .gtl-rail.gtl-open {
+    transform: translateX(0);
+  }
+
+  .gtl-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    z-index: 61;
+    width: 1.6rem;
+    height: 3.6rem;
+    padding: 0;
+    border: 1px solid var(--card-border-lit);
+    border-right: none;
+    border-radius: 0.5rem 0 0 0.5rem;
+    background: var(--raised);
+    color: var(--text);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: -0.25rem 0 0.75rem var(--scrim);
+    writing-mode: vertical-rl;
+  }
+
+  .gtl-handle.gtl-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .gtl-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 59;
+    background: var(--scrim);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .gtl-backdrop.gtl-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
