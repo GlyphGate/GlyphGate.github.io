@@ -49,6 +49,25 @@ window.GCar = (function () {
     if (svg) svg.setAttribute('viewBox', `0 0 ${sRect.width} ${sRect.height}`);
   }
 
+  // The callout box is placed with percentage top/left/right/bottom, which
+  // has no idea how tall its own text turned out once it wraps on a narrow
+  // viewport — it can run past the frame's edge and get sheared off by the
+  // frame's overflow:hidden. Nudge it back inside with a transform (which
+  // doesn't disturb its percentage anchor) rather than clipping or fixing a
+  // max-height that would just truncate a different way.
+  function clampPop(slide, pop) {
+    pop.style.transform = '';
+    const sRect = slide.getBoundingClientRect();
+    const pRect = pop.getBoundingClientRect();
+    const margin = 10;
+    let dx = 0, dy = 0;
+    if (pRect.bottom > sRect.bottom - margin) dy = (sRect.bottom - margin) - pRect.bottom;
+    if (pRect.top + dy < sRect.top + margin) dy = (sRect.top + margin) - pRect.top;
+    if (pRect.right > sRect.right - margin) dx = (sRect.right - margin) - pRect.right;
+    if (pRect.left + dx < sRect.left + margin) dx = (sRect.left + margin) - pRect.left;
+    if (dx || dy) pop.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+  }
+
   function mount(root, steps) {
     root.classList.add('gcar');
     root.setAttribute('tabindex', '0');
@@ -140,14 +159,14 @@ window.GCar = (function () {
         function setTiedFor(rec, on) {
           rec.tie.classList.toggle('visible', on);
           rec.tieDot.classList.toggle('visible', on);
-          if (on) routeTie(slide, rec.mark, rec.pop, rec.tie, rec.tieDot);
+          if (on) { clampPop(slide, rec.pop); routeTie(slide, rec.mark, rec.pop, rec.tie, rec.tieDot); }
         }
 
         mark.addEventListener('click', (e) => {
           e.stopPropagation();
           const open = pop.classList.toggle('show');
           mark.setAttribute('aria-expanded', open ? 'true' : 'false');
-          slide.querySelectorAll('.gcar-callout-pop').forEach((p) => { if (p !== pop) p.classList.remove('show'); });
+          slide.querySelectorAll('.gcar-callout-pop').forEach((p) => { if (p !== pop) { p.classList.remove('show'); p.style.transform = ''; } });
           slide.querySelectorAll('.gcar-dot-mark').forEach((m) => { if (m !== mark) m.setAttribute('aria-expanded', 'false'); });
           ties.forEach((other) => { if (other.pop !== pop) setTiedFor(other, false); });
           setTiedFor(t, open);
@@ -160,7 +179,7 @@ window.GCar = (function () {
       });
 
       const onResize = () => ties.forEach((t) => {
-        if (t.tie.classList.contains('visible')) routeTie(slide, t.mark, t.pop, t.tie, t.tieDot);
+        if (t.tie.classList.contains('visible')) { clampPop(slide, t.pop); routeTie(slide, t.mark, t.pop, t.tie, t.tieDot); }
       });
       window.addEventListener('resize', onResize);
 
@@ -183,7 +202,7 @@ window.GCar = (function () {
       idx = Math.max(0, Math.min(steps.length - 1, i));
       slideEls.forEach((s, si) => s.classList.toggle('active', si === idx));
       dotEls.forEach((d, di) => d.classList.toggle('active', di === idx));
-      slideEls.forEach((s) => s.querySelectorAll('.gcar-callout-pop').forEach((p) => p.classList.remove('show')));
+      slideEls.forEach((s) => s.querySelectorAll('.gcar-callout-pop').forEach((p) => { p.classList.remove('show'); p.style.transform = ''; }));
       slideEls.forEach((s) => s.querySelectorAll('.gcar-dot-mark').forEach((m) => m.setAttribute('aria-expanded', 'false')));
       slideEls.forEach((s) => s.querySelectorAll('.gcar-tie, .gcar-tie-dot').forEach((el) => el.classList.remove('visible')));
       h3.textContent = steps[idx].title || '';
