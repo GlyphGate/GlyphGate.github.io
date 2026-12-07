@@ -25,17 +25,30 @@
 </nav>
 
 <div class="gs-app">
-  <aside class="gs-sessions">
-    <div class="gs-sessions-head"><strong>Sessions</strong><span style="color:var(--dim); font-size:11px;">sample</span></div>
-    <ul id="gs-session-list"></ul>
-  </aside>
+  <aside class="gs-sessions" id="gs-sessions"></aside>
+
   <main class="gs-main">
     <div class="gs-topbar">
       <h2 id="gs-title">lyric-visualizer: timing tool + WebGPU renderer</h2>
+      <button class="gs-swivel-btn" id="gs-swivel-btn" type="button">
+        <span id="gs-swivel-label">2 in flight · 3 pinned</span>
+      </button>
       <span class="gs-conn"><span class="icon"></span>sample</span>
     </div>
-    <div class="gs-scroll" id="gs-scroll"></div>
+    <div class="gs-tabs" id="gs-tabs"></div>
+    <div class="gs-body">
+      <div class="gs-scroll" id="gs-scroll"></div>
+      <aside class="gs-settings" id="gs-settings"></aside>
+    </div>
   </main>
+
+  <div class="gs-swivel-panel" id="gs-swivel-panel" hidden>
+    <div class="gs-swivel-head">
+      <strong>Swivel</strong>
+      <button class="btn ghost" id="gs-swivel-close" type="button">×</button>
+    </div>
+    <div class="gs-swivel-body" id="gs-swivel-body"></div>
+  </div>
 </div>
 
 <script src="no-network-guard.js"></script>

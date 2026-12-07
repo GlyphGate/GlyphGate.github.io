@@ -108,4 +108,85 @@
   .gs-widget .wtitle { padding: var(--s2) var(--s3); font: 600 11px var(--mono); border-bottom: 1px solid var(--line); color: var(--accent); }
   .gs-widget .wbody { padding: var(--s3); font-size: 13px; }
   .gs-widget canvas, .gs-widget .viz { width: 100%; height: 140px; border-radius: var(--card-radius); background: var(--sunken); }
+
+  /* sidebar: sessions with nested children, cache stats, steward/pause banner */
+  .gs-sessions { display: flex; flex-direction: column; min-height: 0; }
+  .gs-sessions-scroll { overflow: auto; padding: var(--s2); flex: 1; }
+  .gs-session-block { margin-bottom: var(--s2); }
+  .gs-session-block > a.active { background: var(--wash-accent); border-color: var(--edge-accent); box-shadow: var(--lift); }
+  .gs-s-cache { display: block; color: var(--teal); font: 10px var(--mono); margin-top: 2px; }
+  .gs-children { list-style: none; margin: 2px 0 0; padding: 0 0 0 var(--s4); border-left: 1px solid var(--line); }
+  .gs-children a { display: block; padding: 3px var(--s2); border-radius: var(--card-radius); color: var(--dim); font-size: 11.5px; }
+  .gs-children a:hover { background: var(--raised); color: var(--text); }
+  .gs-children a.paused { color: var(--warn); }
+  .gs-children .steward-badge { display: inline-block; margin-left: 4px; padding: 0 4px; font: 9px var(--mono); border-radius: var(--card-radius); background: var(--wash-warn); color: var(--warn); border: 1px solid var(--edge-warn); }
+  .gs-concerns { border-top: 1px solid var(--line); padding: var(--s3); }
+  .gs-concerns h4 { margin: 0 0 var(--s2); font: 600 11px var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .04em; }
+  .gs-concern { display: flex; align-items: center; gap: var(--s2); padding: 3px 0; font-size: 11.5px; }
+  .gs-concern .id { font: 11px var(--mono); color: var(--dim); flex: none; }
+  .gs-concern .sev { font: 9px var(--mono); padding: 0 4px; border-radius: var(--card-radius); flex: none; }
+  .gs-concern .sev.minor { background: var(--wash-info); color: var(--info); border: 1px solid var(--edge-info); }
+  .gs-concern .sev.notable { background: var(--wash-bad); color: var(--bad); border: 1px solid var(--edge-bad); }
+  .gs-concern .state { margin-left: auto; font: 9px var(--mono); flex: none; }
+  .gs-concern.closed { opacity: .5; text-decoration: line-through; }
+  .gs-concern .state.open { color: var(--warn); }
+  .gs-concern .state.closed { color: var(--ok); }
+
+  /* tabs (the 17-view nav) */
+  .gs-tabs { display: flex; gap: 2px; padding: 0 var(--s3); overflow-x: auto; border-bottom: 1px solid var(--line); background: var(--sunken); scrollbar-width: thin; }
+  .gs-tab { flex: none; font: 11.5px var(--mono); color: var(--dim); background: none; border: none; border-bottom: 2px solid transparent; padding: var(--s2) var(--s3); cursor: pointer; text-transform: capitalize; }
+  .gs-tab:hover { color: var(--text); }
+  .gs-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* body split: entries + settings panel */
+  .gs-body { display: grid; grid-template-columns: minmax(0, 1fr) 260px; min-height: 0; overflow: hidden; }
+
+  /* entries */
+  .gs-entry { margin-bottom: var(--s3); border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); overflow: hidden; }
+  .gs-entry-head { display: flex; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3); cursor: pointer; user-select: none; }
+  .gs-entry-head:hover { background: var(--raised); }
+  .gs-entry-n { font: 11px var(--mono); color: var(--dim); flex: none; width: 3.2em; }
+  .gs-kind { font: 700 10px var(--mono); padding: 1px 6px; border-radius: var(--card-radius); flex: none; letter-spacing: .03em; }
+  .gs-kind.THINKING { background: var(--wash-violet); color: var(--violet); border: 1px solid var(--edge-violet); }
+  .gs-kind.ASSISTANT { background: var(--wash-accent); color: var(--accent); border: 1px solid var(--edge-accent); }
+  .gs-kind.TOOL { background: var(--wash-teal); color: var(--teal); border: 1px solid var(--line); }
+  .gs-kind.BOOKKEEPING { background: var(--sunken); color: var(--dim); border: 1px solid var(--line); }
+  .gs-kind.ERROR { background: var(--wash-bad); color: var(--bad); border: 1px solid var(--edge-bad); }
+  .gs-kind.PAYLOAD { background: var(--wash-info); color: var(--info); border: 1px solid var(--edge-info); }
+  .gs-kind.CAPTURE { background: var(--wash-accent); color: var(--accent); border: 1px solid var(--edge-accent); }
+  .gs-kind.REQUEST { background: var(--sunken); color: var(--dim); border: 1px solid var(--line); }
+  .gs-entry-summary { flex: 1; font-size: 12.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gs-prov { flex: none; font: 10px var(--mono); color: var(--dim); }
+  .gs-caret { flex: none; color: var(--dim); transition: transform .15s; }
+  .gs-entry.open .gs-caret { transform: rotate(90deg); }
+  .gs-entry-body { display: none; padding: 0 var(--s3) var(--s3); font-size: 13px; }
+  .gs-entry.open .gs-entry-body { display: block; }
+  .gs-thinking-box { font-size: 12.5px; color: var(--dim); background: var(--sunken); border: 1px dashed var(--edge-violet); border-radius: var(--card-radius); padding: var(--s3); }
+  .gs-thinking-meta { display: flex; gap: var(--s3); margin-top: var(--s2); font: 10.5px var(--mono); color: var(--violet); }
+
+  /* right settings panel */
+  .gs-settings { border-left: 1px solid var(--line); background: var(--sunken); padding: var(--s3); overflow: auto; font-size: 12px; }
+  .gs-settings h4 { margin: 0 0 var(--s3); font: 600 11px var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .04em; }
+  .gs-setting-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; gap: var(--s2); }
+  .gs-setting-row label { color: var(--dim); }
+  .gs-setting-row select, .gs-setting-row input[type="text"] { font-size: 11.5px; padding: 2px 6px; max-width: 110px; }
+  .gs-toggle { position: relative; width: 2rem; height: 1.1rem; border-radius: 1rem; background: var(--line); border: 1px solid var(--line); flex: none; cursor: pointer; }
+  .gs-toggle.on { background: var(--wash-accent); border-color: var(--accent); }
+  .gs-toggle .knob { position: absolute; top: 1px; left: 1px; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--dim); transition: left .15s; }
+  .gs-toggle.on .knob { left: calc(100% - 1rem); background: var(--accent); }
+  .gs-lastsent { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--line); color: var(--dim); font: 11px var(--mono); line-height: 1.7; }
+  .gs-counters { margin-top: var(--s3); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .gs-counter { background: var(--surface); border: 1px solid var(--line); border-radius: var(--card-radius); padding: var(--s2); }
+  .gs-counter .k { display: block; font: 10px var(--mono); color: var(--dim); }
+  .gs-counter .v { display: block; font: 600 13px var(--mono); color: var(--text); margin-top: 2px; }
+
+  /* swivel */
+  .gs-swivel-btn { font: 11px var(--mono); color: var(--accent); background: var(--wash-accent); border: 1px solid var(--edge-accent); border-radius: var(--card-radius); padding: 3px var(--s3); cursor: pointer; flex: none; }
+  .gs-swivel-btn:hover { filter: brightness(1.1); }
+  .gs-swivel-panel { position: fixed; top: 0; right: 0; width: 320px; height: 100vh; background: var(--glass); backdrop-filter: blur(1rem) saturate(1.3); border-left: 1px solid var(--line-strong); box-shadow: var(--float); z-index: 200; display: flex; flex-direction: column; }
+  .gs-swivel-head { display: flex; justify-content: space-between; align-items: center; padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); }
+  .gs-swivel-body { overflow: auto; padding: var(--s3); }
+  .gs-swivel-section h5 { font: 600 10.5px var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .04em; margin: var(--s3) 0 var(--s2); }
+  .gs-swivel-item { display: flex; justify-content: space-between; gap: var(--s2); padding: var(--s2); background: var(--surface); border: 1px solid var(--line); border-radius: var(--card-radius); margin-bottom: var(--s1); font-size: 11.5px; }
+  .gs-swivel-item .age { color: var(--dim); font: 10px var(--mono); flex: none; }
 }
