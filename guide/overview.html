@@ -6,6 +6,7 @@
 <title>Guide — GlyphScope</title>
 <link rel="stylesheet" href="../css/tokens.css?v=5" />
 <link rel="stylesheet" href="../css/site.css?v=5" />
+<link rel="stylesheet" href="carousel.css?v=1" />
 </head>
 <body>
 <nav class="site-nav">
@@ -24,17 +25,57 @@
   <p class="lead">
     Everything GlyphScope shows you comes from one thing: a session's own log of entries — its turns,
     thoughts, tool calls, settings changes, concerns. The dashboard doesn't add data; it gives that log
-    several different shapes to read, each suited to a different question.
+    several different shapes to read, each suited to a different question. Step through below — these are
+    real screenshots of the live demo, not mockups.
   </p>
 
-  <div class="diagram" style="margin-top: var(--s4);">a session's entries (the log)
-         |
-         +--> <span class="hl">thread</span>    — read it top to bottom, as it happened
-         +--> <span class="hl">inbox</span>     — what's waiting on you specifically
-         +--> <span class="hl">metrics</span>   — tokens, cache, cost, at a glance
-         +--> <span class="hl">flow</span>      — the plans and concerns moving through it
-         +--> <span class="hl">files/payloads</span> — what it actually wrote or sent
-</div>
+  <div id="gcar-overview"></div>
+  <script src="carousel.js?v=1"></script>
+  <script>
+    GCar.mount(document.getElementById('gcar-overview'), [
+      {
+        img: 'img/thread-entries.jpg', alt: 'The thread view: a turn, assistant reply, thinking block and two tool calls.',
+        title: 'thread — read it top to bottom', body: 'Every turn, thought and tool call, in the order it actually happened.',
+        callouts: [
+          { x: 30, y: 24, label: 'Turn & reply', text: 'What was asked, and the model’s reply — the spine of the thread.' },
+          { x: 30, y: 33, label: 'Thinking, kept separate', text: 'The model’s own reasoning for this step, shown on its own, with a note on whether it carries into later requests.' },
+          { x: 18, y: 70, label: 'Tool call pair', text: 'Always two entries — what was asked and what came back — never one entry that changes after the fact.' }
+        ]
+      },
+      {
+        img: 'img/inbox-empty.jpg', alt: 'The inbox view, showing nothing currently waiting.',
+        title: 'inbox — only what needs you', body: 'A question the session is holding, or a concern nobody has answered yet — filtered down to just that.',
+        callouts: [
+          { x: 30, y: 7, label: 'Same session, different filter', text: 'Every view reads the same entries; inbox just narrows them to what’s waiting on you.' },
+          { x: 44, y: 19, label: 'Nothing waiting', text: 'When there’s nothing, it says so plainly — not a blank table you have to double-check.' }
+        ]
+      },
+      {
+        img: 'img/metrics.jpg', alt: 'The metrics view, showing a row count, query controls, and a bottom counters strip.',
+        title: 'metrics — tokens, cache, cost', body: 'At a glance, or queried — the numbers behind the work, not a separate estimate.',
+        callouts: [
+          { x: 25, y: 19, label: 'Metrics view', text: 'Token and cache numbers for this session, queryable, not just a running total.' },
+          { x: 50, y: 94, label: 'Always visible', text: 'The same strip — context size, cache rate, spend — sits at the bottom of every view, not just this one.' }
+        ]
+      },
+      {
+        img: 'img/flow-blocked.jpg', alt: 'The flow view, showing an open concern and a plan with one blocked step.',
+        title: 'flow — the plans and concerns moving through it', body: 'The structure above individual entries: what the session is trying to do, and what’s stopping it.',
+        callouts: [
+          { x: 25, y: 20, label: 'Concern', text: 'An open design question is a concern: a severity, a state, and why — not just scrolled past.' },
+          { x: 50, y: 35, label: 'The plan’s own state', text: '“blocked · waiting on owner” — readable without opening the full thread.' },
+          { x: 59, y: 53, label: 'One step, blocking the rest', text: 'This step is waiting on a person, not failed — later steps stay pending until it clears.' }
+        ]
+      }
+    ]);
+  </script>
+
+  <p style="margin-top: var(--s6);">
+    There's also <strong>files/payloads</strong> — what a session actually wrote or sent, for when a
+    question is about the output rather than the process. Put the four main views together (next page)
+    and you have the whole shape of the dashboard: filters and reshapes of one log, never a second source
+    of truth.
+  </p>
 
   <div class="grid">
     <div class="card">

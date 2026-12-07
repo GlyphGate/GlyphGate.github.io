@@ -1,0 +1,57 @@
+@layer site {
+  .gcar { background: var(--surface); border: 1px solid var(--line); border-radius: var(--card-radius); box-shadow: var(--lift); margin-top: var(--s4); overflow: hidden; }
+  .gcar:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  .gcar-head { display: flex; align-items: baseline; gap: var(--s3); padding: var(--s3) var(--s4) 0; }
+  .gcar-head h3 { margin: 0; font-size: 1rem; flex: 1; }
+  .gcar-head .gcar-count { font: 11px var(--mono); color: var(--dim); flex: none; }
+
+  .gcar-viewport { position: relative; margin: var(--s3) var(--s4) 0; border: 1px solid var(--line); border-radius: var(--card-radius); overflow: hidden; background: var(--sunken); box-shadow: var(--well); }
+  .gcar-frame { position: relative; width: 100%; aspect-ratio: 16 / 10.2; }
+  .gcar-slide {
+    position: absolute; inset: 0; opacity: 0; transition: opacity .28s ease;
+    pointer-events: none;
+  }
+  .gcar-slide.active { opacity: 1; pointer-events: auto; }
+  .gcar-slide img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+
+  .gcar-dot-mark {
+    position: absolute; width: 1.5rem; height: 1.5rem; margin: -0.75rem 0 0 -0.75rem;
+    border-radius: 50%; background: var(--accent); color: var(--on-accent); border: 2px solid var(--on-accent);
+    font: 700 11px var(--mono); display: flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: 0 0 0 4px hsl(var(--h-accent) var(--s-accent) 60% / .28), var(--float);
+    animation: gcar-pulse 2.2s ease-in-out infinite;
+  }
+  .gcar-dot-mark:hover, .gcar-dot-mark:focus-visible { animation-play-state: paused; filter: brightness(1.15); }
+  .gcar-dot-mark[aria-expanded="true"] { background: var(--text-strong); }
+  @keyframes gcar-pulse { 0%, 100% { box-shadow: 0 0 0 4px hsl(var(--h-accent) var(--s-accent) 60% / .28), var(--float); } 50% { box-shadow: 0 0 0 8px hsl(var(--h-accent) var(--s-accent) 60% / .05), var(--float); } }
+
+  .gcar-callout-pop {
+    position: absolute; max-width: min(15rem, calc(100% - 1.5rem)); z-index: 5;
+    background: var(--glass); backdrop-filter: blur(0.875rem) saturate(1.3); border: 1px solid var(--edge-accent);
+    border-radius: var(--card-radius); padding: var(--s2) var(--s3); box-shadow: var(--float);
+    font-size: 12.5px; color: var(--text); display: none;
+  }
+  .gcar-callout-pop.show { display: block; }
+  .gcar-callout-pop strong { color: var(--accent); }
+
+  .gcar-caption { padding: var(--s3) var(--s4) 0; color: var(--dim); font-size: 13.5px; min-height: 2.6em; }
+  .gcar-caption strong { color: var(--text); }
+
+  .gcar-foot { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4) var(--s4); }
+  .gcar-nav-btn {
+    flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--raised); border: 1px solid var(--line); color: var(--text); cursor: pointer; font-size: 15px;
+  }
+  .gcar-nav-btn:hover { background: var(--wash-accent); border-color: var(--edge-accent); color: var(--accent); }
+  .gcar-nav-btn:disabled { opacity: .35; cursor: default; }
+  .gcar-dots { display: flex; gap: var(--s2); flex: 1; justify-content: center; }
+  .gcar-dotbtn { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--line-strong); border: none; cursor: pointer; padding: 0; }
+  .gcar-dotbtn.active { background: var(--accent); width: 1.25rem; border-radius: 0.25rem; }
+  .gcar-hint { flex: none; font: 10.5px var(--mono); color: var(--dim); }
+
+  @media (max-width: 640px) {
+    .gcar-hint { display: none; }
+    .gcar-frame { aspect-ratio: 4 / 3.4; }
+  }
+}

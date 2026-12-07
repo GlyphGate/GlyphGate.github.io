@@ -6,6 +6,7 @@
 <title>Sessions &amp; settings — GlyphScope</title>
 <link rel="stylesheet" href="../css/tokens.css?v=5" />
 <link rel="stylesheet" href="../css/site.css?v=5" />
+<link rel="stylesheet" href="carousel.css?v=1" />
 </head>
 <body>
 <nav class="site-nav">
@@ -27,37 +28,44 @@
     its own status, so the whole tree stays visible from one place.
   </p>
 
-  <div class="diagram">parent session
-  +-- dispatched session — done · sonnet
-  +-- dispatched session — <span class="hl">steward: paused</span>, needs a nudge
-  +-- dispatched session — done · fable
-</div>
-
-  <div class="grid">
-    <div class="card">
-      <h3><span class="wash wash-accent">⌁</span>Dispatched sessions</h3>
-      <p>Each child shows what it was asked to do, whether it finished, and a cache-hit figure — so you
-      can tell at a glance which ones are pulling their weight from context already paid for.</p>
-    </div>
-    <div class="card">
-      <h3><span class="wash wash-info">⏸</span>Steward: paused</h3>
-      <p>A dispatched session can stop and wait rather than fail silently — the sidebar badges it, and
-      the inbox view surfaces it as something that needs a nudge.</p>
-    </div>
-    <div class="card">
-      <h3><span class="wash wash-violet">⚙</span>The settings panel</h3>
-      <p>Model, effort, and spend cap for the session — plus whether earlier thinking is kept across
-      requests. Nothing here is implicit: the "last sent" line shows exactly what went into the most
-      recent request.</p>
-    </div>
-    <div class="card">
-      <h3><span class="wash wash-teal">▥</span>Counters</h3>
-      <p>Context size, cache-hit rate, and spend so far, read directly off the session — not an estimate
-      computed somewhere else.</p>
-    </div>
-  </div>
+  <div id="gcar-isolation"></div>
+  <script src="carousel.js?v=1"></script>
+  <script>
+    GCar.mount(document.getElementById('gcar-isolation'), [
+      {
+        img: 'img/sidebar-overview.jpg', alt: 'The sidebar, with dispatched child sessions nested under their parent.',
+        title: 'Dispatched sessions, nested', body: 'Eight children sent out from one parent — each its own row, each one click away.',
+        callouts: [
+          { x: 10, y: 14, label: 'Concerns bubble up', text: '“6 open concerns” sits on the parent’s own sidebar row — a concern anywhere in the tree isn’t hidden from the top.' },
+          { x: 10, y: 24, label: 'Status badges', text: '“sync stopped” marks a child that isn’t live anymore — visible before you ever open it.' }
+        ]
+      },
+      {
+        img: 'img/flow-blocked.jpg', alt: 'A dispatched child session whose plan is blocked, waiting on its owner.',
+        title: 'A child can pause, not just fail', body: 'This dispatched session’s own plan is blocked — waiting on a person, with the reason recorded, not a silent stall.',
+        callouts: [
+          { x: 50, y: 35, label: 'Blocked, with a reason', text: '“blocked · waiting on owner” — a dispatched child surfaces exactly why it stopped, in its own flow view.' }
+        ]
+      },
+      {
+        img: 'img/counters-bar.jpg', ratio: '664 / 621', alt: 'The bottom counters strip, showing context size, spend, and a dispatched-session count.',
+        title: 'Counters, read live', body: 'Context size, cache-hit rate, and spend so far — read directly off the session, not an estimate computed somewhere else.',
+        callouts: [
+          { x: 67, y: 86, label: 'Dispatched count', text: '“8 dispatched” — how many sessions this one has sent work to, always one tap away from this same bar.' },
+          { x: 27, y: 83, label: 'Live counters', text: 'ctx, Σout, request count and cost — the same numbers the metrics view shows, kept visible everywhere.' }
+        ]
+      }
+    ]);
+  </script>
 
   <p style="margin-top: var(--s6);">
+    The settings a child inherits or overrides — model, effort, spend cap, how much thinking is kept —
+    live in a panel alongside the thread (not shown in this static demo, since it has nothing to change);
+    the "last sent" line there shows exactly what went into the most recent request, so nothing about a
+    session's configuration is implicit.
+  </p>
+
+  <p style="margin-top: var(--s4);">
     Put the three pages together and the dashboard's shape is simple: views give you a session's entries
     read different ways (<a href="tenants.html">views &amp; the swivel</a>), an entry and a concern are
     how anything that happened gets recorded and tracked (<a href="assertion.html">entries &amp;

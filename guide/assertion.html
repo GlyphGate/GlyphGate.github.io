@@ -6,6 +6,7 @@
 <title>Entries &amp; concerns — GlyphScope</title>
 <link rel="stylesheet" href="../css/tokens.css?v=5" />
 <link rel="stylesheet" href="../css/site.css?v=5" />
+<link rel="stylesheet" href="carousel.css?v=1" />
 </head>
 <body>
 <nav class="site-nav">
@@ -24,41 +25,41 @@
   <p class="lead">
     Everything a session does becomes one thing: an <strong>entry</strong> — a kind, a timestamp, a
     reliability tag, and whatever data that kind of entry carries. The thread view is just those entries
-    read in order; every other view is the same entries, filtered or reshaped.
+    read in order; every other view is the same entries, filtered or reshaped. The two screenshots below
+    are a real stretch of one session's thread.
   </p>
 
-  <div class="diagram">entry {
-  kind:        "<span class="hl">core.operations.tool.input</span>"  — what happened
-  reliability: "<span class="hl">verified</span>"                    — verified, self-reported, summarized, inferred
-  data:        { tool: "core.file.write", args: {{ ... }} }
-}</div>
-
-  <div class="grid">
-    <div class="card">
-      <h3><span class="wash wash-accent">✦</span>Turns &amp; replies</h3>
-      <p>What was said, by a person or the model — the spine of the thread view.</p>
-    </div>
-    <div class="card">
-      <h3><span class="wash wash-violet">◐</span>Thinking</h3>
-      <p>The model's own reasoning for a step, kept and shown separately from its reply — expandable,
-      with a record id so you can tell whether it's actually carried into later requests.</p>
-    </div>
-    <div class="card">
-      <h3><span class="wash wash-teal">⇄</span>Tool calls</h3>
-      <p>An input entry (what was asked) paired with an output entry (what came back, ok or failed) —
-      always two entries, never one entry that changes after the fact.</p>
-    </div>
-    <div class="card">
-      <h3><span class="wash wash-info">⚑</span>Settings &amp; concerns</h3>
-      <p>A changed model or budget is its own entry, not a silent mutation. A <strong>concern</strong> is
-      how an open question gets a severity and a state (open/closed) instead of just scrolling away.</p>
-    </div>
-  </div>
+  <div id="gcar-assertion"></div>
+  <script src="carousel.js?v=1"></script>
+  <script>
+    GCar.mount(document.getElementById('gcar-assertion'), [
+      {
+        img: 'img/thread-entries.jpg', alt: 'A turn, an assistant reply, a thinking entry and a tool call pair.',
+        title: 'Turns, thinking, and a tool call pair', body: 'Four different entry kinds, back to back, each shown its own way.',
+        callouts: [
+          { x: 30, y: 24, label: 'Turn & reply', text: 'What was said, by a person or the model — the plainest entry kind there is.' },
+          { x: 30, y: 33, label: 'Thinking', text: 'The model’s own reasoning, kept and shown separately from its reply — with a record id, so you can tell whether it’s actually carried into later requests.' },
+          { x: 18, y: 70, label: 'Tool call, as two entries', text: 'An input entry (what was asked) and an output entry (ok or failed) — never one entry that changes after the fact.' }
+        ]
+      },
+      {
+        img: 'img/sidebar-overview.jpg', alt: 'A settings entry and a failed tool call tagged self-reported, further down the same thread.',
+        title: 'Settings &amp; concerns', body: 'A changed setting is its own entry. A failed call is tagged by how sure the record is, not smoothed over.',
+        callouts: [
+          { x: 30, y: 41, label: 'A changed setting is an entry', text: '“effort medium · earlier thinking: summarized” — a changed model or budget is logged, not a silent mutation.' },
+          { x: 30, y: 72, label: 'Reliability: self-reported', text: 'This call hit a safety-classifier flag and is tagged self-reported, not verified — the difference is shown, not flattened.' },
+          { x: 88, y: 60, label: 'ok vs error', text: 'Every tool call ends one of two ways — never silently retried without a record of the first attempt.' }
+        ]
+      }
+    ]);
+  </script>
 
   <p style="margin-top: var(--s6);">
     Reliability matters because not every entry is equally certain: <code>verified</code> means checked
     against something outside the model's own say-so, <code>self-reported</code> means taken on the
-    model's word alone. The dashboard shows the difference instead of flattening it.
+    model's word alone. The dashboard shows the difference instead of flattening it. A <strong>concern</strong>
+    is the same idea applied to an open question: it gets a severity and a state (open/closed) instead of
+    just scrolling away — see the concern card on the <a href="tenants.html">flow view</a>.
   </p>
 
   <p>Next: how does one session become several, and what do you control about how each one runs? →

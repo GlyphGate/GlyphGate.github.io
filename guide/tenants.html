@@ -6,6 +6,7 @@
 <title>Views &amp; the swivel — GlyphScope</title>
 <link rel="stylesheet" href="../css/tokens.css?v=5" />
 <link rel="stylesheet" href="../css/site.css?v=5" />
+<link rel="stylesheet" href="carousel.css?v=1" />
 </head>
 <body>
 <nav class="site-nav">
@@ -24,31 +25,46 @@
   <p class="lead">
     The tab row across the top of a session is the main way you change what you're looking at. Every
     view reads the same underlying entries — nothing is hidden from one view that another can see — it's
-    only the shape and the filter that change.
+    only the shape and the filter that change. Step through four of them below, in a real session.
   </p>
 
-  <div class="grid">
-    <div class="card">
-      <h3><span class="wash wash-accent">1</span>thread / transcript</h3>
-      <p>The session in order: every turn, thought and tool call, the way it actually happened. Reach
-      for this when you want to follow what the agent did and why.</p>
-    </div>
-    <div class="card">
-      <h3><span class="wash wash-info">2</span>inbox / waiting</h3>
-      <p>Only what needs you: a question the session is holding until its next boundary, or a concern
-      with nobody yet answering it.</p>
-    </div>
-    <div class="card">
-      <h3><span class="wash wash-violet">3</span>metrics / payloads / files</h3>
-      <p>Narrower slices for narrower questions — token and cache numbers, the raw data an entry
-      carried, or just the files a session actually touched.</p>
-    </div>
-    <div class="card">
-      <h3><span class="wash wash-teal">4</span>flow / intent / search</h3>
-      <p>The structure above individual entries: the plans and concerns moving through the session, what
-      it's currently trying to do, and a way to jump straight to an id.</p>
-    </div>
-  </div>
+  <div id="gcar-tenants"></div>
+  <script src="carousel.js?v=1"></script>
+  <script>
+    GCar.mount(document.getElementById('gcar-tenants'), [
+      {
+        img: 'img/thread-entries.jpg', alt: 'The thread/transcript view.',
+        title: '1 · thread / transcript', body: 'The session in order: every turn, thought and tool call, the way it actually happened. Reach for this when you want to follow what the agent did and why.',
+        callouts: [
+          { x: 10, y: 7, label: 'The tab row', text: 'thread is the first tab — every other view is a different lens on these same entries.' },
+          { x: 30, y: 33, label: 'Expandable thinking', text: 'A THINKING entry sits alongside the reply it led to, not hidden behind it.' }
+        ]
+      },
+      {
+        img: 'img/inbox-empty.jpg', alt: 'The inbox/waiting view.',
+        title: '2 · inbox / waiting', body: 'Only what needs you: a question the session is holding until its next boundary, or a concern with nobody yet answering it.',
+        callouts: [
+          { x: 30, y: 7, label: 'inbox tab', text: 'Same tab row, one click over — the entries underneath haven’t changed, only the filter has.' }
+        ]
+      },
+      {
+        img: 'img/metrics.jpg', alt: 'The metrics view with a counters strip.',
+        title: '3 · metrics / payloads / files', body: 'Narrower slices for narrower questions — token and cache numbers, the raw data an entry carried, or just the files a session actually touched.',
+        callouts: [
+          { x: 91, y: 19, label: 'Query controls', text: 'Metrics can be queried, not just glanced at — this demo’s data is static, but the controls are real.' },
+          { x: 50, y: 94, label: 'The counters strip', text: 'The same context/cache/cost numbers persist at the bottom across every one of these views.' }
+        ]
+      },
+      {
+        img: 'img/flow-blocked.jpg', alt: 'The flow view with concerns and a plan.',
+        title: '4 · flow / intent / search', body: 'The structure above individual entries: the plans and concerns moving through the session, what it’s currently trying to do, and a way to jump straight to an id.',
+        callouts: [
+          { x: 69, y: 24, label: 'Jump to an id', text: 'The search box at the top of flow goes straight to a concern or plan id — cn-… or pl-… — instead of scrolling to find it.' },
+          { x: 50, y: 35, label: 'A plan’s own state', text: 'flow is where a plan’s progress (or block) is visible as a shape, not just a sentence in the thread.' }
+        ]
+      }
+    ]);
+  </script>
 
   <p style="margin-top: var(--s6);">
     <strong>The swivel</strong> is the one pane that doesn't make you leave your current view to use it.
