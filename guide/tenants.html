@@ -3,64 +3,65 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Tenants &amp; grants — GlyphGate</title>
+<title>Views &amp; the swivel — GlyphScope</title>
 <link rel="stylesheet" href="../css/tokens.css?v=5" />
 <link rel="stylesheet" href="../css/site.css?v=5" />
 </head>
 <body>
 <nav class="site-nav">
-  <a class="brand" href="../index.html"><span class="mark"></span>GlyphGate</a>
+  <a class="brand" href="../index.html"><span class="mark"></span>GlyphScope</a>
   <div class="links">
-    <a href="overview.html">Guide</a>
-    <a href="tenants.html" aria-current="page">Tenants &amp; grants</a>
-    <a href="assertion.html">The assertion</a>
-    <a href="isolation.html">Hosts &amp; isolation</a>
+    <a href="overview.html">How it works</a>
+    <a href="tenants.html" aria-current="page">Views &amp; the swivel</a>
+    <a href="assertion.html">Entries &amp; concerns</a>
+    <a href="isolation.html">Sessions &amp; settings</a>
   </div>
-  <a class="btn cta" href="../glyphscope/index.html">Open the dashboard demo →</a>
+  <a class="btn cta" href="../glyphscope/index.html">Open the live demo →</a>
 </nav>
 
 <section class="section" style="padding-top: 3rem;">
-  <h2>Tenants &amp; grants</h2>
+  <h2>Views &amp; the swivel</h2>
   <p class="lead">
-    A <strong>tenant</strong> is the boundary everything else lives inside — one owner, a set of people
-    they've invited, and a ledger of what each of those people may do. Nothing is reachable by default;
-    every bit of access is a <strong>grant</strong> the owner handed out on purpose.
+    The tab row across the top of a session is the main way you change what you're looking at. Every
+    view reads the same underlying entries — nothing is hidden from one view that another can see — it's
+    only the shape and the filter that change.
   </p>
 
   <div class="grid">
     <div class="card">
-      <h3><span class="wash wash-accent">1</span>The owner</h3>
-      <p>Creates the tenant, invites people (a Tailscale share link is enough to arrive), and is the
-      only one who can hand out or revoke a grant.</p>
+      <h3><span class="wash wash-accent">1</span>thread / transcript</h3>
+      <p>The session in order: every turn, thought and tool call, the way it actually happened. Reach
+      for this when you want to follow what the agent did and why.</p>
     </div>
     <div class="card">
-      <h3><span class="wash wash-info">2</span>A grant</h3>
-      <p>One route, in one mode: <code>view</code> (watch) or <code>interact</code> (act). A person's
-      console lists exactly the grants they hold — nothing is discoverable beyond that.</p>
+      <h3><span class="wash wash-info">2</span>inbox / waiting</h3>
+      <p>Only what needs you: a question the session is holding until its next boundary, or a concern
+      with nobody yet answering it.</p>
     </div>
     <div class="card">
-      <h3><span class="wash wash-violet">3</span>A route</h3>
-      <p>A specific thing a backend offers — a sandbox environment, a host shell, the GlyphScope
-      dashboard itself. Routes come from the backend's own manifest, not from GlyphGate's imagination.</p>
+      <h3><span class="wash wash-violet">3</span>metrics / payloads / files</h3>
+      <p>Narrower slices for narrower questions — token and cache numbers, the raw data an entry
+      carried, or just the files a session actually touched.</p>
     </div>
     <div class="card">
-      <h3><span class="wash wash-teal">4</span>A budget</h3>
-      <p>A grant can carry a spend cap. GlyphGate enforces it from the assertion, before a backend ever
-      sees the request — not an after-the-fact bill.</p>
+      <h3><span class="wash wash-teal">4</span>flow / intent / search</h3>
+      <p>The structure above individual entries: the plans and concerns moving through the session, what
+      it's currently trying to do, and a way to jump straight to an id.</p>
     </div>
   </div>
 
   <p style="margin-top: var(--s6);">
-    State here is never edited in place: every change — a new grant, a revoked one, a budget update — is
-    appended to the tenant's ledger as a new entry. The latest revision for a given id simply wins. That
-    makes "what changed and when" a question the ledger always has the answer to.
+    <strong>The swivel</strong> is the one pane that doesn't make you leave your current view to use it.
+    Open it (the button sits in the top bar, always showing a running/pinned count) and you get three
+    short lists: what's running right now across every session, what's waiting and for how long, and
+    whatever you've pinned to find again later. Close it and you're back exactly where you were.
   </p>
 
   <p>
-    Next: once a grant exists, what actually travels with a request to prove it? → <a href="assertion.html">The assertion</a>
+    Next: what's actually inside one of those thread entries? → <a href="assertion.html">Entries &amp; concerns</a>
   </p>
 </section>
 
-<footer class="footer">GlyphGate · a tenant access gateway for agent orchestration</footer>
+<footer class="footer">GlyphScope · a dashboard for watching agent sessions work</footer>
 </body>
 </html>

@@ -3,63 +3,68 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>The assertion — GlyphGate</title>
+<title>Entries &amp; concerns — GlyphScope</title>
 <link rel="stylesheet" href="../css/tokens.css?v=5" />
 <link rel="stylesheet" href="../css/site.css?v=5" />
 </head>
 <body>
 <nav class="site-nav">
-  <a class="brand" href="../index.html"><span class="mark"></span>GlyphGate</a>
+  <a class="brand" href="../index.html"><span class="mark"></span>GlyphScope</a>
   <div class="links">
-    <a href="overview.html">Guide</a>
-    <a href="tenants.html">Tenants &amp; grants</a>
-    <a href="assertion.html" aria-current="page">The assertion</a>
-    <a href="isolation.html">Hosts &amp; isolation</a>
+    <a href="overview.html">How it works</a>
+    <a href="tenants.html">Views &amp; the swivel</a>
+    <a href="assertion.html" aria-current="page">Entries &amp; concerns</a>
+    <a href="isolation.html">Sessions &amp; settings</a>
   </div>
-  <a class="btn cta" href="../glyphscope/index.html">Open the dashboard demo →</a>
+  <a class="btn cta" href="../glyphscope/index.html">Open the live demo →</a>
 </nav>
 
 <section class="section" style="padding-top: 3rem;">
-  <h2>The assertion</h2>
+  <h2>Entries &amp; concerns</h2>
   <p class="lead">
-    Every request that reaches a backend carries one thing with it: a signed statement — the
-    assertion — of who is asking, under which grant, in which mode, with what budget remains. The
-    backend checks the signature and enforces its own rules against it. GlyphGate doesn't evaluate
-    anything on the backend's behalf; it just vouches for the person.
+    Everything a session does becomes one thing: an <strong>entry</strong> — a kind, a timestamp, a
+    reliability tag, and whatever data that kind of entry carries. The thread view is just those entries
+    read in order; every other view is the same entries, filtered or reshaped.
   </p>
 
-  <div class="diagram">assertion {
-  person:  "<span class="hl">who</span>"        — the identity GlyphGate verified on arrival
-  tenant:  "<span class="hl">which tenant</span>"
-  grant:   "<span class="hl">route + mode</span>" — e.g. glyphscope-dashboard, interact
-  budget:  "<span class="hl">remaining</span>"   — enforced before the backend ever sees the request
-  signed-by: GlyphGate's tenant key
+  <div class="diagram">entry {
+  kind:        "<span class="hl">core.operations.tool.input</span>"  — what happened
+  reliability: "<span class="hl">verified</span>"                    — verified, self-reported, summarized, inferred
+  data:        { tool: "core.file.write", args: {{ ... }} }
 }</div>
 
   <div class="grid">
     <div class="card">
-      <h3><span class="wash wash-accent">✓</span>What's checked</h3>
-      <p>The signature, the grant's mode against the action attempted, and the budget — all before
-      the request is let through at all.</p>
+      <h3><span class="wash wash-accent">✦</span>Turns &amp; replies</h3>
+      <p>What was said, by a person or the model — the spine of the thread view.</p>
     </div>
     <div class="card">
-      <h3><span class="wash wash-bad">✕</span>What never travels</h3>
-      <p>A backend's own credentials never pass through GlyphGate at all — a service token between two
-      of GlyphScope's own processes, for instance, never leaves that backend. GlyphGate forwards no
-      <code>Authorization</code> header and keeps no cookie of its own.</p>
+      <h3><span class="wash wash-violet">◐</span>Thinking</h3>
+      <p>The model's own reasoning for a step, kept and shown separately from its reply — expandable,
+      with a record id so you can tell whether it's actually carried into later requests.</p>
+    </div>
+    <div class="card">
+      <h3><span class="wash wash-teal">⇄</span>Tool calls</h3>
+      <p>An input entry (what was asked) paired with an output entry (what came back, ok or failed) —
+      always two entries, never one entry that changes after the fact.</p>
+    </div>
+    <div class="card">
+      <h3><span class="wash wash-info">⚑</span>Settings &amp; concerns</h3>
+      <p>A changed model or budget is its own entry, not a silent mutation. A <strong>concern</strong> is
+      how an open question gets a severity and a state (open/closed) instead of just scrolling away.</p>
     </div>
   </div>
 
   <p style="margin-top: var(--s6);">
-    This is the whole trick, really: the backend never has to trust GlyphGate's judgment about what a
-    person <em>should</em> be able to do — only that the person really is who the assertion says, under
-    a grant the backend's own manifest recognizes. The backend enforces, GlyphGate attests.
+    Reliability matters because not every entry is equally certain: <code>verified</code> means checked
+    against something outside the model's own say-so, <code>self-reported</code> means taken on the
+    model's word alone. The dashboard shows the difference instead of flattening it.
   </p>
 
-  <p>Next: where does a grant's work actually run, and how is it kept apart from everyone else's? →
-    <a href="isolation.html">Hosts &amp; isolation</a></p>
+  <p>Next: how does one session become several, and what do you control about how each one runs? →
+    <a href="isolation.html">Sessions &amp; settings</a></p>
 </section>
 
-<footer class="footer">GlyphGate · a tenant access gateway for agent orchestration</footer>
+<footer class="footer">GlyphScope · a dashboard for watching agent sessions work</footer>
 </body>
 </html>

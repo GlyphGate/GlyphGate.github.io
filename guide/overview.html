@@ -3,59 +3,64 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Guide — GlyphGate</title>
+<title>Guide — GlyphScope</title>
 <link rel="stylesheet" href="../css/tokens.css?v=5" />
 <link rel="stylesheet" href="../css/site.css?v=5" />
 </head>
 <body>
 <nav class="site-nav">
-  <a class="brand" href="../index.html"><span class="mark"></span>GlyphGate</a>
+  <a class="brand" href="../index.html"><span class="mark"></span>GlyphScope</a>
   <div class="links">
-    <a href="overview.html" aria-current="page">Guide</a>
-    <a href="tenants.html">Tenants &amp; grants</a>
-    <a href="assertion.html">The assertion</a>
-    <a href="isolation.html">Hosts &amp; isolation</a>
+    <a href="overview.html" aria-current="page">How it works</a>
+    <a href="tenants.html">Views &amp; the swivel</a>
+    <a href="assertion.html">Entries &amp; concerns</a>
+    <a href="isolation.html">Sessions &amp; settings</a>
   </div>
-  <a class="btn cta" href="../glyphscope/index.html">Open the dashboard demo →</a>
+  <a class="btn cta" href="../glyphscope/index.html">Open the live demo →</a>
 </nav>
 
 <section class="section" style="padding-top: 3rem;">
-  <h2>How a request gets anywhere</h2>
+  <h2>One session, read a few different ways</h2>
   <p class="lead">
-    GlyphGate sits between a person's tailnet connection and every backend they're allowed to reach.
-    Nothing about this is magic — it's four small, separable ideas, each covered on its own page:
+    Everything GlyphScope shows you comes from one thing: a session's own log of entries — its turns,
+    thoughts, tool calls, settings changes, concerns. The dashboard doesn't add data; it gives that log
+    several different shapes to read, each suited to a different question.
   </p>
 
-  <div class="diagram" style="margin-top: var(--s4);">person --tailnet--> <span class="hl">GlyphGate</span> --signed assertion--> backend
-                                      |
-                        checks the tenant's <span class="hl">grants</span>,
-                        signs a request with the person's
-                        identity, grant mode and remaining budget
+  <div class="diagram" style="margin-top: var(--s4);">a session's entries (the log)
+         |
+         +--> <span class="hl">thread</span>    — read it top to bottom, as it happened
+         +--> <span class="hl">inbox</span>     — what's waiting on you specifically
+         +--> <span class="hl">metrics</span>   — tokens, cache, cost, at a glance
+         +--> <span class="hl">flow</span>      — the plans and concerns moving through it
+         +--> <span class="hl">files/payloads</span> — what it actually wrote or sent
 </div>
 
   <div class="grid">
     <div class="card">
-      <h3>1. <a href="tenants.html">Tenants &amp; grants</a></h3>
-      <p>Who can even try. A tenant's owner decides who's invited and what they can reach.</p>
+      <h3>1. <a href="tenants.html">Views &amp; the swivel</a></h3>
+      <p>The tab row across the top, and the one pane (the swivel) that's always one keystroke away,
+      whatever view you're in.</p>
     </div>
     <div class="card">
-      <h3>2. <a href="assertion.html">The assertion</a></h3>
-      <p>What actually gets sent to a backend on every request — and just as importantly, what never
-      does (a backend's own credentials).</p>
+      <h3>2. <a href="assertion.html">Entries &amp; concerns</a></h3>
+      <p>What an entry actually is, the kinds you'll see most, and how an open question becomes a
+      concern instead of getting lost in the scroll.</p>
     </div>
     <div class="card">
-      <h3>3. <a href="isolation.html">Hosts &amp; isolation</a></h3>
-      <p>Where the work runs, and why one person's endpoint can't see another's.</p>
+      <h3>3. <a href="isolation.html">Sessions &amp; settings</a></h3>
+      <p>How a session hands work to another session, and what the settings panel controls — model,
+      effort, budget, how much thinking is kept.</p>
     </div>
   </div>
 
   <p style="margin-top: var(--s6);">
-    One thing worth saying plainly: GlyphGate itself never reads a backend's data, never evaluates what
-    a person is doing inside it, and never runs a person's code. It routes, it signs, and it gets out of
-    the way. <a href="../glyphscope/index.html">See it in front of a real dashboard →</a>
+    GlyphScope doesn't run the work itself — it's a window onto sessions that are already running
+    somewhere. Nothing you do in the dashboard is hidden from the log, and nothing in the log is hidden
+    from the dashboard. <a href="../glyphscope/index.html">See it with a real session's shape →</a>
   </p>
 </section>
 
-<footer class="footer">GlyphGate · a tenant access gateway for agent orchestration</footer>
+<footer class="footer">GlyphScope · a dashboard for watching agent sessions work</footer>
 </body>
 </html>

@@ -3,68 +3,72 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Hosts &amp; isolation — GlyphGate</title>
+<title>Sessions &amp; settings — GlyphScope</title>
 <link rel="stylesheet" href="../css/tokens.css?v=5" />
 <link rel="stylesheet" href="../css/site.css?v=5" />
 </head>
 <body>
 <nav class="site-nav">
-  <a class="brand" href="../index.html"><span class="mark"></span>GlyphGate</a>
+  <a class="brand" href="../index.html"><span class="mark"></span>GlyphScope</a>
   <div class="links">
-    <a href="overview.html">Guide</a>
-    <a href="tenants.html">Tenants &amp; grants</a>
-    <a href="assertion.html">The assertion</a>
-    <a href="isolation.html" aria-current="page">Hosts &amp; isolation</a>
+    <a href="overview.html">How it works</a>
+    <a href="tenants.html">Views &amp; the swivel</a>
+    <a href="assertion.html">Entries &amp; concerns</a>
+    <a href="isolation.html" aria-current="page">Sessions &amp; settings</a>
   </div>
-  <a class="btn cta" href="../glyphscope/index.html">Open the dashboard demo →</a>
+  <a class="btn cta" href="../glyphscope/index.html">Open the live demo →</a>
 </nav>
 
 <section class="section" style="padding-top: 3rem;">
-  <h2>Hosts &amp; isolation</h2>
+  <h2>Sessions &amp; settings</h2>
   <p class="lead">
-    Every backend lives on some host — a sandbox, a host shell, GlyphScope's own dashboard. Each host
-    runs a small agent whose only job is to announce what's there and keep people's work apart from
-    each other. GlyphGate itself holds none of that state.
+    A session doesn't have to do everything itself. It can dispatch part of the work to another
+    session — the sidebar nests those underneath it, each with its own entries, its own cache stats, and
+    its own status, so the whole tree stays visible from one place.
   </p>
 
-  <div class="diagram">host agent (on each host)
-  -&gt; announces its backends + their routes to GlyphGate
-  -&gt; drives the network namespace for each person's endpoint
-  -&gt; reports host changes, each with its own undo
-
-GlyphGate &lt;-&gt; endpoint: only through the host agent's relay — never a direct connection</div>
+  <div class="diagram">parent session
+  +-- dispatched session — done · sonnet
+  +-- dispatched session — <span class="hl">steward: paused</span>, needs a nudge
+  +-- dispatched session — done · fable
+</div>
 
   <div class="grid">
     <div class="card">
-      <h3><span class="wash wash-violet">⬡</span>No container runtime</h3>
-      <p>Isolation here is namespaces, interfaces, routes and filters the agent sets up itself — not a
-      container engine. One host uid, one namespace, per person.</p>
+      <h3><span class="wash wash-accent">⌁</span>Dispatched sessions</h3>
+      <p>Each child shows what it was asked to do, whether it finished, and a cache-hit figure — so you
+      can tell at a glance which ones are pulling their weight from context already paid for.</p>
     </div>
     <div class="card">
-      <h3><span class="wash wash-teal">▣</span>A backend like any other</h3>
-      <p>A sandbox environment and a host shell are announced the same way GlyphScope's dashboard is —
-      with a manifest of routes. GlyphGate treats none of them specially.</p>
+      <h3><span class="wash wash-info">⏸</span>Steward: paused</h3>
+      <p>A dispatched session can stop and wait rather than fail silently — the sidebar badges it, and
+      the inbox view surfaces it as something that needs a nudge.</p>
     </div>
     <div class="card">
-      <h3><span class="wash wash-accent">◆</span>Separation that holds</h3>
-      <p>Two people with grants to the same kind of backend still can't see each other's endpoints —
-      the namespace boundary is per person, not per route.</p>
+      <h3><span class="wash wash-violet">⚙</span>The settings panel</h3>
+      <p>Model, effort, and spend cap for the session — plus whether earlier thinking is kept across
+      requests. Nothing here is implicit: the "last sent" line shows exactly what went into the most
+      recent request.</p>
+    </div>
+    <div class="card">
+      <h3><span class="wash wash-teal">▥</span>Counters</h3>
+      <p>Context size, cache-hit rate, and spend so far, read directly off the session — not an estimate
+      computed somewhere else.</p>
     </div>
   </div>
 
   <p style="margin-top: var(--s6);">
-    Put the three pages together and the shape of the whole system is simple: a tenant decides who and
-    what (<a href="tenants.html">tenants &amp; grants</a>), every request proves it with a signed
-    statement a backend can check on its own (<a href="assertion.html">the assertion</a>), and the
-    actual work happens on a host that keeps people's endpoints apart without GlyphGate ever touching
-    what's inside them.
+    Put the three pages together and the dashboard's shape is simple: views give you a session's entries
+    read different ways (<a href="tenants.html">views &amp; the swivel</a>), an entry and a concern are
+    how anything that happened gets recorded and tracked (<a href="assertion.html">entries &amp;
+    concerns</a>), and a session can grow a tree of its own without losing track of any of it.
   </p>
 
   <div class="actions" style="margin-top: var(--s4);">
-    <a class="btn" href="../glyphscope/index.html">See GlyphScope, one of those backends, in a live demo →</a>
+    <a class="btn" href="../glyphscope/index.html">See a session with dispatched children in a live demo →</a>
   </div>
 </section>
 
-<footer class="footer">GlyphGate · a tenant access gateway for agent orchestration</footer>
+<footer class="footer">GlyphScope · a dashboard for watching agent sessions work</footer>
 </body>
 </html>
