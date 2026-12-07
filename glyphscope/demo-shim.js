@@ -33,6 +33,14 @@
       return json(kidFlows[fsid] || STATE.flows);
     }
     if ((m = path.match(/^\/api\/sessions\/([^/]+)\/marks/))) return json(STATE.marks || {});
+    // FilesPane.vue#list() reads `got.entries` unguarded into a Map, then a computed `.length`s that
+    // Map entry; FilesPane.vue#loadTrash() reads `got.items` the same way. The generic {} catch-all
+    // below left both undefined, throwing "reading 'length'" on the files view of any session with no
+    // crafted workspace (C19) — read-only demo, so empty tree/trash and both grants false is correct.
+    if ((m = path.match(/^\/api\/files\/([^/]+)\/list/))) {
+      return json({ path: '', entries: [], grants: { 'file.read': false, 'file.write': false }, excluded: [] });
+    }
+    if ((m = path.match(/^\/api\/files\/([^/]+)\/trash/))) return json({ items: [] });
     if ((m = path.match(/^\/api\/sessions\/([^/]+)\/settings\/resolve/))) {
       // composer/model.ts#Next: the composer reads `.resolved.<id>` unguarded past `next?.`, so this
       // must be a real (if empty) object, never the bare {} the catch-all below returns.
