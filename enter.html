@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Before you open the demo — GlyphScope</title>
+<link rel="stylesheet" href="css/tokens.css?v=5" />
+<link rel="stylesheet" href="css/site.css?v=5" />
+<style>
+  .enter-steps { max-width: 640px; margin: var(--s6) auto 0; padding: 0 var(--s6); }
+  .enter-step { display: flex; gap: var(--s4); align-items: flex-start; margin-bottom: var(--s4); }
+  .enter-step .n {
+    flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; background: var(--wash-accent); color: var(--accent); border: 1px solid var(--edge-accent);
+    font: 700 13px var(--mono);
+  }
+  .enter-step h3 { margin: 0 0 4px; font-size: 14.5px; }
+  .enter-step p { margin: 0; color: var(--dim); font-size: 13.5px; }
+  .enter-cta { max-width: 640px; margin: var(--s6) auto 0; padding: var(--s4) var(--s6) 0; text-align: center; }
+  .enter-skip { display: block; margin-top: var(--s3); color: var(--dim); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<nav class="site-nav">
+  <a class="brand" href="index.html"><span class="mark"></span>GlyphScope</a>
+  <div class="links">
+    <a href="guide/overview.html">How it works</a>
+    <a href="guide/tenants.html">Views &amp; the swivel</a>
+    <a href="guide/assertion.html">Entries &amp; concerns</a>
+    <a href="guide/isolation.html">Sessions &amp; settings</a>
+  </div>
+</nav>
+
+<section class="hero" style="padding-bottom: 1rem;">
+  <h1>Before you open it</h1>
+  <p class="lead">Three things worth knowing first — then straight in.</p>
+</section>
+
+<div class="enter-steps">
+  <div class="enter-step">
+    <span class="n">1</span>
+    <div>
+      <h3>It's the real app, pointed at sample data</h3>
+      <p>Same build, same components as the live dashboard — just answering from a static, crafted
+      session instead of a running one. Nothing you click reaches a real network address.</p>
+    </div>
+  </div>
+  <div class="enter-step">
+    <span class="n">2</span>
+    <div>
+      <h3>One session, with children of its own</h3>
+      <p>You'll land on a parent session that dispatched eight more — some finished, one blocked, one
+      that hit a flagged error. Open "8 dispatched sessions" in the top bar to see the tree.</p>
+    </div>
+  </div>
+  <div class="enter-step">
+    <span class="n">3</span>
+    <div>
+      <h3>Try switching views</h3>
+      <p>thread, inbox, flow and metrics all read the <em>same</em> entries, reshaped. flow is where
+      the open concern and the blocked plan are easiest to see.</p>
+    </div>
+  </div>
+</div>
+
+<div class="enter-cta">
+  <a class="btn" href="glyphscope/index.html">Enter the demo →</a>
+  <a class="enter-skip" href="glyphscope/index.html">or skip straight in</a>
+</div>
+
+<footer class="footer" style="margin-top: 3rem;">GlyphScope · a dashboard for watching agent sessions work</footer>
+</body>
+</html>
