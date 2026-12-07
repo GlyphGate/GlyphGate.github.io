@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GlyphGate — a tenant access gateway</title>
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+<nav class="site-nav">
+  <a class="brand" href="index.html"><span class="mark"></span>GlyphGate</a>
+  <div class="links">
+    <a href="guide/overview.html">Guide</a>
+    <a href="guide/tenants.html">Tenants &amp; grants</a>
+    <a href="guide/assertion.html">The assertion</a>
+    <a href="guide/isolation.html">Hosts &amp; isolation</a>
+  </div>
+  <a class="btn cta" href="glyphscope/index.html">Open the dashboard demo →</a>
+</nav>
+
+<section class="hero">
+  <h1>One gateway. Every backend reached the same way.</h1>
+  <p class="lead">
+    GlyphGate knows who is arriving, what their tenant has let them do, and where their actions run —
+    then hands that to the backend as a signed assertion. No backend credential ever passes through it.
+    No backend's data lives in it.
+  </p>
+  <div class="actions">
+    <a class="btn" href="glyphscope/index.html">See it with a real dashboard →</a>
+    <a class="btn ghost" href="guide/overview.html">Read the guide</a>
+  </div>
+</section>
+
+<section class="section">
+  <h2>What it actually does</h2>
+  <p class="lead">Four ideas carry the whole system. Each gets its own page in the guide.</p>
+  <div class="grid">
+    <div class="card">
+      <h3><span class="wash wash-accent">◆</span>Tenants &amp; grants</h3>
+      <p>A tenant's owner invites people and hands out grants — a route, in a mode: <code>view</code> or
+      <code>interact</code>. Nothing is reachable without one.</p>
+    </div>
+    <div class="card">
+      <h3><span class="wash wash-info">⇄</span>The assertion</h3>
+      <p>Every request to a backend carries a signed statement of who is asking, under which grant, with
+      what budget left. The backend checks the signature and enforces its own manifest — GlyphGate
+      decides nothing on its behalf.</p>
+    </div>
+    <div class="card">
+      <h3><span class="wash wash-violet">⬡</span>Hosts &amp; backends</h3>
+      <p>Each host runs a small agent that announces its backends and their routes. The gateway holds no
+      backend's data and runs no backend's code — including GlyphScope's own dashboard, which is just
+      one backend among others.</p>
+    </div>
+    <div class="card">
+      <h3><span class="wash wash-teal">▣</span>Endpoints &amp; isolation</h3>
+      <p>Where a grant runs in a backend of its own, it gets a network namespace with nothing else in it
+      — no container runtime, no shared state between people.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>See the real dashboard</h2>
+  <p class="lead">
+    GlyphScope is the dashboard GlyphGate's first tenant uses day to day. The demo below is a captured,
+    static sample — no live backend, no network calls — but it's built from the dashboard's own
+    components so it looks and feels like the real thing.
+  </p>
+  <div class="actions" style="justify-content: flex-start; margin-top: var(--s4);">
+    <a class="btn" href="glyphscope/index.html">Open the demo →</a>
+  </div>
+</section>
+
+<footer class="footer">GlyphGate · a tenant access gateway for agent orchestration</footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GlyphScope demo — GlyphGate</title>
+<link rel="stylesheet" href="../css/tokens.css" />
+<link rel="stylesheet" href="../css/site.css" />
+</head>
+<body>
+<div id="toast" class="toast" role="status">
+  <span class="dot"></span>
+  <span>Sample demo — static, read-only data. Nothing here is live.</span>
+</div>
+
+<nav class="site-nav">
+  <a class="brand" href="../index.html"><span class="mark"></span>GlyphGate</a>
+  <div class="links">
+    <a href="../guide/overview.html">Guide</a>
+    <a href="../guide/tenants.html">Tenants &amp; grants</a>
+    <a href="../guide/assertion.html">The assertion</a>
+    <a href="../guide/isolation.html">Hosts &amp; isolation</a>
+  </div>
+  <a class="btn ghost cta" href="../index.html">← Back to GlyphGate</a>
+</nav>
+
+<div class="gs-app">
+  <aside class="gs-sessions">
+    <div class="gs-sessions-head"><strong>Sessions</strong><span style="color:var(--dim); font-size:11px;">sample</span></div>
+    <ul id="gs-session-list"></ul>
+  </aside>
+  <main class="gs-main">
+    <div class="gs-topbar">
+      <h2 id="gs-title">lyric-visualizer: timing tool + WebGPU renderer</h2>
+      <span class="gs-conn"><span class="icon"></span>sample</span>
+    </div>
+    <div class="gs-scroll" id="gs-scroll"></div>
+  </main>
+</div>
+
+<script src="no-network-guard.js"></script>
+<script src="sample-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The assertion — GlyphGate</title>
+<link rel="stylesheet" href="../css/tokens.css" />
+<link rel="stylesheet" href="../css/site.css" />
+</head>
+<body>
+<nav class="site-nav">
+  <a class="brand" href="../index.html"><span class="mark"></span>GlyphGate</a>
+  <div class="links">
+    <a href="overview.html">Guide</a>
+    <a href="tenants.html">Tenants &amp; grants</a>
+    <a href="assertion.html" aria-current="page">The assertion</a>
+    <a href="isolation.html">Hosts &amp; isolation</a>
+  </div>
+  <a class="btn cta" href="../glyphscope/index.html">Open the dashboard demo →</a>
+</nav>
+
+<section class="section" style="padding-top: 3rem;">
+  <h2>The assertion</h2>
+  <p class="lead">
+    Every request that reaches a backend carries one thing with it: a signed statement — the
+    assertion — of who is asking, under which grant, in which mode, with what budget remains. The
+    backend checks the signature and enforces its own rules against it. GlyphGate doesn't evaluate
+    anything on the backend's behalf; it just vouches for the person.
+  </p>
+
+  <div class="diagram">assertion {
+  person:  "<span class="hl">who</span>"        — the identity GlyphGate verified on arrival
+  tenant:  "<span class="hl">which tenant</span>"
+  grant:   "<span class="hl">route + mode</span>" — e.g. glyphscope-dashboard, interact
+  budget:  "<span class="hl">remaining</span>"   — enforced before the backend ever sees the request
+  signed-by: GlyphGate's tenant key
+}</div>
+
+  <div class="grid">
+    <div class="card">
+      <h3><span class="wash wash-accent">✓</span>What's checked</h3>
+      <p>The signature, the grant's mode against the action attempted, and the budget — all before
+      the request is let through at all.</p>
+    </div>
+    <div class="card">
+      <h3><span class="wash wash-bad">✕</span>What never travels</h3>
+      <p>A backend's own credentials never pass through GlyphGate at all — a service token between two
+      of GlyphScope's own processes, for instance, never leaves that backend. GlyphGate forwards no
+      <code>Authorization</code> header and keeps no cookie of its own.</p>
+    </div>
+  </div>
+
+  <p style="margin-top: var(--s6);">
+    This is the whole trick, really: the backend never has to trust GlyphGate's judgment about what a
+    person <em>should</em> be able to do — only that the person really is who the assertion says, under
+    a grant the backend's own manifest recognizes. The backend enforces, GlyphGate attests.
+  </p>
+
+  <p>Next: where does a grant's work actually run, and how is it kept apart from everyone else's? →
+    <a href="isolation.html">Hosts &amp; isolation</a></p>
+</section>
+
+<footer class="footer">GlyphGate · a tenant access gateway for agent orchestration</footer>
+</body>
+</html>

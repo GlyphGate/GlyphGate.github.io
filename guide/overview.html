@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Guide — GlyphGate</title>
+<link rel="stylesheet" href="../css/tokens.css" />
+<link rel="stylesheet" href="../css/site.css" />
+</head>
+<body>
+<nav class="site-nav">
+  <a class="brand" href="../index.html"><span class="mark"></span>GlyphGate</a>
+  <div class="links">
+    <a href="overview.html" aria-current="page">Guide</a>
+    <a href="tenants.html">Tenants &amp; grants</a>
+    <a href="assertion.html">The assertion</a>
+    <a href="isolation.html">Hosts &amp; isolation</a>
+  </div>
+  <a class="btn cta" href="../glyphscope/index.html">Open the dashboard demo →</a>
+</nav>
+
+<section class="section" style="padding-top: 3rem;">
+  <h2>How a request gets anywhere</h2>
+  <p class="lead">
+    GlyphGate sits between a person's tailnet connection and every backend they're allowed to reach.
+    Nothing about this is magic — it's four small, separable ideas, each covered on its own page:
+  </p>
+
+  <div class="diagram" style="margin-top: var(--s4);">person --tailnet--> <span class="hl">GlyphGate</span> --signed assertion--> backend
+                                      |
+                        checks the tenant's <span class="hl">grants</span>,
+                        signs a request with the person's
+                        identity, grant mode and remaining budget
+</div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>1. <a href="tenants.html">Tenants &amp; grants</a></h3>
+      <p>Who can even try. A tenant's owner decides who's invited and what they can reach.</p>
+    </div>
+    <div class="card">
+      <h3>2. <a href="assertion.html">The assertion</a></h3>
+      <p>What actually gets sent to a backend on every request — and just as importantly, what never
+      does (a backend's own credentials).</p>
+    </div>
+    <div class="card">
+      <h3>3. <a href="isolation.html">Hosts &amp; isolation</a></h3>
+      <p>Where the work runs, and why one person's endpoint can't see another's.</p>
+    </div>
+  </div>
+
+  <p style="margin-top: var(--s6);">
+    One thing worth saying plainly: GlyphGate itself never reads a backend's data, never evaluates what
+    a person is doing inside it, and never runs a person's code. It routes, it signs, and it gets out of
+    the way. <a href="../glyphscope/index.html">See it in front of a real dashboard →</a>
+  </p>
+</section>
+
+<footer class="footer">GlyphGate · a tenant access gateway for agent orchestration</footer>
+</body>
+</html>
