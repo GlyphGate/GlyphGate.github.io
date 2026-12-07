@@ -35,6 +35,21 @@
   .gcar-callout-pop.show { display: block; }
   .gcar-callout-pop strong { color: var(--accent); }
 
+  /* Diagram-style ties: curved, arrow-free connectors from a marker to its
+     open callout. Fade in on hover/click, then breathe slowly while shown
+     so the line reads as alive without being distracting. */
+  .gcar-tie-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 4; }
+  .gcar-tie {
+    fill: none; stroke: var(--accent); stroke-width: 2.25; stroke-linecap: round;
+    opacity: 0; transition: opacity .35s ease;
+  }
+  .gcar-tie.visible { opacity: .65; animation: gcar-tie-breathe 5s ease-in-out .35s infinite; }
+  .gcar-tie-dot { fill: var(--accent); opacity: 0; transition: opacity .35s ease; }
+  .gcar-tie-dot.visible { opacity: .8; animation: gcar-tie-breathe 5s ease-in-out .35s infinite; }
+  @keyframes gcar-tie-breathe { 0%, 100% { opacity: .5; } 50% { opacity: .95; } }
+  .gcar-tie-dot.visible { animation-name: gcar-tie-dot-breathe; }
+  @keyframes gcar-tie-dot-breathe { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+
   .gcar-caption { padding: var(--s3) var(--s4) 0; color: var(--dim); font-size: 13.5px; min-height: 2.6em; }
   .gcar-caption strong { color: var(--text); }
 
