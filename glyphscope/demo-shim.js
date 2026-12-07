@@ -28,7 +28,10 @@
       return json({ entries: [], head: { epoch: STATE.head.epoch, count: 0, max_seq: 0, digest: '00000000000000000000000000000000' }, etag: '' });
     }
     if ((m = path.match(/^\/api\/sessions\/([^/]+)\/draft/))) return json(STATE.draft);
-    if ((m = path.match(/^\/api\/sessions\/([^/]+)\/flows/))) return json(STATE.flows);
+    if ((m = path.match(/^\/api\/sessions\/([^/]+)\/flows/))) {
+      var fsid = decodeURIComponent(m[1]), kidFlows = STATE.childFlows || {};
+      return json(kidFlows[fsid] || STATE.flows);
+    }
     if ((m = path.match(/^\/api\/sessions\/([^/]+)\/marks/))) return json(STATE.marks || {});
     if ((m = path.match(/^\/api\/sessions\/([^/]+)\/settings\/resolve/))) {
       // composer/model.ts#Next: the composer reads `.resolved.<id>` unguarded past `next?.`, so this
@@ -145,6 +148,7 @@
       "var CHILD_HEADS=" + JSON.stringify(STATE.childHeads || {}) + ";" +
       "var DRAFT=" + JSON.stringify(STATE.draft) + ";" +
       "var FLOWS=" + JSON.stringify(STATE.flows) + ";" +
+      "var CHILD_FLOWS=" + JSON.stringify(STATE.childFlows || {}) + ";" +
       "var MARKS=" + JSON.stringify(STATE.marks || {}) + ";" +
       "function j(b){return new Response(JSON.stringify(b),{status:200,headers:{'content-type':'application/json'}})}" +
       "var RealURL=self.URL;" +
@@ -158,7 +162,7 @@
       "if(CHILD_ENTRIES[sid])return Promise.resolve(j({items:CHILD_ENTRIES[sid],head:CHILD_HEADS[sid]||HEAD}));" +
       "return Promise.resolve(j({items:[],head:HEAD}));}" +
       "if(/\\/draft(?:[/?]|$)/.test(p))return Promise.resolve(j(DRAFT));" +
-      "if(/\\/flows(?:[/?]|$)/.test(p))return Promise.resolve(j(FLOWS));" +
+      "if((m=p.match(/^\\/api\\/sessions\\/([^/]+)\\/flows/))){var fsid=decodeURIComponent(m[1]);return Promise.resolve(j(CHILD_FLOWS[fsid]||FLOWS));}" +
       "if(/\\/marks(?:[/?]|$)/.test(p))return Promise.resolve(j(MARKS));" +
       "if(/\\/manifest(?:[/?]|$)/.test(p))return Promise.resolve(j({head:HEAD,items:[]}));" +
       "return Promise.resolve(j({items:[],head:HEAD}));};" +
