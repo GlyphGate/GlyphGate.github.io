@@ -25,8 +25,21 @@
     if ((m = path.match(/^\/api\/sessions\/([^/]+)\/draft/))) return json(STATE.draft);
     if ((m = path.match(/^\/api\/sessions\/([^/]+)\/flows/))) return json(STATE.flows);
     if ((m = path.match(/^\/api\/sessions\/([^/]+)\/marks/))) return json(STATE.marks || {});
+    if ((m = path.match(/^\/api\/sessions\/([^/]+)\/settings\/resolve/))) {
+      // composer/model.ts#Next: the composer reads `.resolved.<id>` unguarded past `next?.`, so this
+      // must be a real (if empty) object, never the bare {} the catch-all below returns.
+      return json({ resolved: {}, source: {}, route: {}, dropped: [], cache_forecast: [], sent_last: null, diff_last: null, proposals: [], transport: 'demo' });
+    }
     if (path === '/api/inspect/rules') return json({ rules: [] });
-    if (path === '/api/settings/catalog') return json({ presets: ['dev-default'], models: ['sonnet', 'opus', 'fable'], efforts: ['low', 'medium', 'high'] });
+    if (path === '/api/settings/catalog') {
+      // composer/model.ts#Catalog: ComposerHost reads `.composer.slots` unguarded once catalog is set,
+      // so every field here must be present (empty arrays are fine, a missing key is not).
+      return json({
+        capabilities: { models: [], routes: {} },
+        composer: { slots: [], fields: [] },
+        provider: 'demo', models: ['sonnet', 'opus', 'fable'], limits: {}, presets: [],
+      });
+    }
     if (path === '/api/settings/defaults') return json({ model: 'sonnet', effort: 'medium', spend: { budget_usd: 15 } });
     if (path === '/api/owner/prompts') return json({ prompts: [] });
     if (path.indexOf('/api/plans/') === 0) return json({ plan: null });
