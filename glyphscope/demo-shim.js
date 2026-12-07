@@ -76,9 +76,14 @@
     if (u && u.pathname.indexOf('/assets/') === 0 && u.pathname.indexOf(base) !== 0) {
       resolved = u.origin + base + u.pathname.slice(1) + u.search;
     }
+    // The real worker (web/src/sync/worker.ts) always reads got.body.items as an array and compares
+    // got.body.head against its own bag's head (web/src/sync/bag.ts#matches) — a bare `{}` makes it
+    // try to iterate `undefined` and throw inside its own error handling. Answer with a head that
+    // already matches what this page seeded it with (nothing new, already revalidated) instead.
     var src =
+      "var HEAD=" + JSON.stringify(STATE.head) + ";" +
       "self.fetch = function(i){var u=typeof i==='string'?i:(i&&i.url)||'';" +
-      "return Promise.resolve(new Response(JSON.stringify({}),{status:200,headers:{'content-type':'application/json'}}));};" +
+      "return Promise.resolve(new Response(JSON.stringify({items:[],head:HEAD}),{status:200,headers:{'content-type':'application/json'}}));};" +
       "self.WebSocket = function(){return {close:function(){},send:function(){},addEventListener:function(){}};};" +
       "self.EventSource = function(){return {close:function(){},addEventListener:function(){}};};" +
       "import(" + JSON.stringify(resolved) + ");";
