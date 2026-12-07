@@ -131,14 +131,37 @@
     // catch surfaces it as a user-visible error (reproduced live: opening any dispatched child showed
     // this alert and "No entries yet." because hydrate() never got past it). Patch self.URL to fall
     // back to a real origin base instead of throwing when the given base is opaque.
+    // The worker also fetches `/api/sessions/:id/draft|flows|marks` itself (sync/hydrate.ts#views) for
+    // any session that wasn't seeded from the SSR page (i.e. every dispatched child). A worker-side
+    // self.fetch that always answered {items:[],head:HEAD} regardless of path (previous version of this
+    // patch) fed that shape to flows/draft/marks too, so e.g. store.flows.plans was reading `.plans` off
+    // {items,head} — undefined, "is not iterable" / "reading 'filter'"/'map'" across every flows-reading
+    // view the moment a child session opened. Route by path here exactly like window.fetch above does.
     var src =
       "var HEAD=" + JSON.stringify(STATE.head) + ";" +
+      "var ENTRIES=" + JSON.stringify(STATE.entries) + ";" +
+      "var CURRENT=" + JSON.stringify(STATE.current) + ";" +
+      "var CHILD_ENTRIES=" + JSON.stringify(STATE.childEntries || {}) + ";" +
+      "var CHILD_HEADS=" + JSON.stringify(STATE.childHeads || {}) + ";" +
+      "var DRAFT=" + JSON.stringify(STATE.draft) + ";" +
+      "var FLOWS=" + JSON.stringify(STATE.flows) + ";" +
+      "var MARKS=" + JSON.stringify(STATE.marks || {}) + ";" +
+      "function j(b){return new Response(JSON.stringify(b),{status:200,headers:{'content-type':'application/json'}})}" +
       "var RealURL=self.URL;" +
       "self.URL=function(u,b){try{return new RealURL(u,b)}catch(e){try{return new RealURL(u,'" + location.origin + "/')}catch(e2){return new RealURL('" + location.origin + "/')}}};" +
       "self.URL.createObjectURL=RealURL.createObjectURL.bind(RealURL);" +
       "self.URL.revokeObjectURL=RealURL.revokeObjectURL.bind(RealURL);" +
-      "self.fetch = function(i){var u=typeof i==='string'?i:(i&&i.url)||'';" +
-      "return Promise.resolve(new Response(JSON.stringify({items:[],head:HEAD}),{status:200,headers:{'content-type':'application/json'}}));};" +
+      "self.fetch = function(i){var u=typeof i==='string'?i:(i&&i.url)||'';var p;try{p=new RealURL(u,self.location.href).pathname}catch(e){try{p=new RealURL(u,'" + location.origin + "/').pathname}catch(e2){p=u}}" +
+      "var m;" +
+      "if((m=p.match(/^\\/api\\/sessions\\/([^/]+)\\/entries/))){var sid=decodeURIComponent(m[1]);" +
+      "if(sid===CURRENT)return Promise.resolve(j({items:ENTRIES,head:HEAD}));" +
+      "if(CHILD_ENTRIES[sid])return Promise.resolve(j({items:CHILD_ENTRIES[sid],head:CHILD_HEADS[sid]||HEAD}));" +
+      "return Promise.resolve(j({items:[],head:HEAD}));}" +
+      "if(/\\/draft(?:[/?]|$)/.test(p))return Promise.resolve(j(DRAFT));" +
+      "if(/\\/flows(?:[/?]|$)/.test(p))return Promise.resolve(j(FLOWS));" +
+      "if(/\\/marks(?:[/?]|$)/.test(p))return Promise.resolve(j(MARKS));" +
+      "if(/\\/manifest(?:[/?]|$)/.test(p))return Promise.resolve(j({head:HEAD,items:[]}));" +
+      "return Promise.resolve(j({items:[],head:HEAD}));};" +
       "self.WebSocket = function(){return {close:function(){},send:function(){},addEventListener:function(){}};};" +
       "self.EventSource = function(){return {close:function(){},addEventListener:function(){}};};" +
       "import(" + JSON.stringify(resolved) + ");";
