@@ -20,7 +20,12 @@
     if (path === '/api/flows/concerns') return json({ concerns: STATE.concerns });
     var m;
     if ((m = path.match(/^\/api\/sessions\/([^/]+)\/entries/))) {
-      return json({ entries: STATE.entries, head: STATE.head, etag: STATE.etag });
+      var sid = decodeURIComponent(m[1]);
+      if (sid === STATE.current) return json({ entries: STATE.entries, head: STATE.head, etag: STATE.etag });
+      var kids = STATE.childEntries || {}, kidHeads = STATE.childHeads || {};
+      if (kids[sid]) return json({ entries: kids[sid], head: kidHeads[sid], etag: '"demo-etag-' + sid + '"' });
+      // an id we didn't craft entries for: a real (if empty) answer, not "no entries at all" vs. a crash
+      return json({ entries: [], head: { epoch: STATE.head.epoch, count: 0, max_seq: 0, digest: '00000000000000000000000000000000' }, etag: '' });
     }
     if ((m = path.match(/^\/api\/sessions\/([^/]+)\/draft/))) return json(STATE.draft);
     if ((m = path.match(/^\/api\/sessions\/([^/]+)\/flows/))) return json(STATE.flows);
@@ -66,6 +71,29 @@
     return realFetch(input, init); // same-origin static assets (JS/CSS) load normally
   };
 
+  // The app hardcodes root-absolute app paths (history.pushState('', '/s/'+session), <a href="/s/...">)
+  // — it assumes it's served at the site root. Served under /glyphscope/ instead, that drops the base
+  // segment from the address bar the moment you open a session, which 404s on reload and breaks any
+  // direct link into a child session. Rebase every app-root path (`/s/...`, `/`) under this page's own
+  // base dir before it reaches the real pushState/replaceState, so the address bar always stays correct.
+  var BASE = location.pathname.replace(/[^/]*$/, ''); // e.g. "/glyphscope/"
+  function rebase(url) {
+    if (typeof url !== 'string') return url;
+    if (url.indexOf(BASE) === 0) return url; // already based (e.g. the session's own hash/query updates)
+    if (url === '/') return BASE;
+    if (url.charAt(0) === '/') return BASE + url.slice(1);
+    return url;
+  }
+  var realPush = history.pushState.bind(history), realReplace = history.replaceState.bind(history);
+  history.pushState = function (state, title, url) { return realPush(state, title, rebase(url)); };
+  history.replaceState = function (state, title, url) { return realReplace(state, title, rebase(url)); };
+  // <a href="/s/...">: rewrite at click time (capture phase, before the app's own listener can act)
+  // so a middle-click / open-in-new-tab / failed-preventDefault still lands under the right base.
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href^="/"]');
+    if (a && a.getAttribute('href').indexOf(BASE) !== 0) a.setAttribute('href', rebase(a.getAttribute('href')));
+  }, true);
+
   window.EventSource = function (url) {
     var es = { url: url, readyState: 1, close: function () {}, addEventListener: function () {}, removeEventListener: function () {}, onopen: null, onmessage: null, onerror: null };
     setTimeout(function () { if (es.onopen) es.onopen({}); }, 0);
@@ -96,8 +124,19 @@
     // got.body.head against its own bag's head (web/src/sync/bag.ts#matches) — a bare `{}` makes it
     // try to iterate `undefined` and throw inside its own error handling. Answer with a head that
     // already matches what this page seeded it with (nothing new, already revalidated) instead.
+    // web/src/sync/net.ts#get() does an unguarded `new URL(path, location.href)` for byte-size
+    // telemetry after every fetch. Inside a blob: worker (this one), self.location.href IS the blob:
+    // URL used to create it — an opaque base a path-only reference can't resolve against, so that
+    // line throws "Failed to construct 'URL': Invalid URL" on every session open and the worker's own
+    // catch surfaces it as a user-visible error (reproduced live: opening any dispatched child showed
+    // this alert and "No entries yet." because hydrate() never got past it). Patch self.URL to fall
+    // back to a real origin base instead of throwing when the given base is opaque.
     var src =
       "var HEAD=" + JSON.stringify(STATE.head) + ";" +
+      "var RealURL=self.URL;" +
+      "self.URL=function(u,b){try{return new RealURL(u,b)}catch(e){try{return new RealURL(u,'" + location.origin + "/')}catch(e2){return new RealURL('" + location.origin + "/')}}};" +
+      "self.URL.createObjectURL=RealURL.createObjectURL.bind(RealURL);" +
+      "self.URL.revokeObjectURL=RealURL.revokeObjectURL.bind(RealURL);" +
       "self.fetch = function(i){var u=typeof i==='string'?i:(i&&i.url)||'';" +
       "return Promise.resolve(new Response(JSON.stringify({items:[],head:HEAD}),{status:200,headers:{'content-type':'application/json'}}));};" +
       "self.WebSocket = function(){return {close:function(){},send:function(){},addEventListener:function(){}};};" +
