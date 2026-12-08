@@ -3,11 +3,14 @@
 // overlay that stays out of the way until the handle is tapped (or swiped
 // in), and dismisses itself with a tap on the backdrop or a swipe away.
 window.GTimeline = (function () {
+  // Plain text, never pre-escaped — every use below is a plain-text
+  // assignment (textContent / attribute), so there's nothing to decode and
+  // nothing that can get double-escaped.
   var CHAPTERS = [
     { href: 'overview.html', short: 'How it works', steps: 4 },
-    { href: 'tenants.html', short: 'Views &amp; the swivel', steps: 4 },
-    { href: 'assertion.html', short: 'Entries &amp; concerns', steps: 2 },
-    { href: 'isolation.html', short: 'Sessions &amp; settings', steps: 3 }
+    { href: 'tenants.html', short: 'Views & the swivel', steps: 4 },
+    { href: 'assertion.html', short: 'Entries & concerns', steps: 2 },
+    { href: 'isolation.html', short: 'Sessions & settings', steps: 3 }
   ];
 
   function mount(opts) {
@@ -36,7 +39,7 @@ window.GTimeline = (function () {
 
       var label = document.createElement(ci === activeIdx ? 'span' : 'a');
       label.className = 'gtl-label';
-      label.innerHTML = (ci + 1) + '. ' + ch.short;
+      label.textContent = (ci + 1) + '. ' + ch.short;
       if (ci !== activeIdx) label.setAttribute('href', ch.href);
       row.append(label);
 
@@ -47,7 +50,7 @@ window.GTimeline = (function () {
         var t = document.createElement('button');
         t.type = 'button';
         t.className = 'gtl-tick';
-        t.setAttribute('aria-label', ch.short.replace(/&amp;/g, '&') + ' — step ' + (s + 1));
+        t.setAttribute('aria-label', ch.short + ' — step ' + (s + 1));
         t.addEventListener('click', makeTickHandler(ci, ch, s));
         ticks.append(t);
         tickEls.push(t);

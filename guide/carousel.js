@@ -102,10 +102,7 @@ window.GCar = (function () {
     nextBtn.className = 'gcar-nav-btn';
     nextBtn.setAttribute('aria-label', 'Next step');
     nextBtn.textContent = '›';
-    const hint = document.createElement('span');
-    hint.className = 'gcar-hint';
-    hint.textContent = '← →';
-    foot.append(prevBtn, dots, nextBtn, hint);
+    foot.append(prevBtn, dots, nextBtn);
 
     root.append(head, viewport, caption, foot);
 
@@ -156,26 +153,57 @@ window.GCar = (function () {
         const t = { mark, pop, tie, tieDot };
         ties.push(t);
 
+        // The tie only ever routes while its callout is actually shown — a
+        // hover-only preview (tie visible, callout still display:none) used
+        // to route toward the slide's own (0,0) corner, since a hidden
+        // box's getBoundingClientRect() is an all-zero rect. Showing and
+        // tying together (never one without the other) is what keeps the
+        // line honest.
         function setTiedFor(rec, on) {
           rec.tie.classList.toggle('visible', on);
           rec.tieDot.classList.toggle('visible', on);
           if (on) { clampPop(slide, rec.pop); routeTie(slide, rec.mark, rec.pop, rec.tie, rec.tieDot); }
         }
 
+        function closeCallout(rec) {
+          rec.pop.classList.remove('show');
+          rec.pop.style.transform = '';
+          rec.mark.setAttribute('aria-expanded', 'false');
+          setTiedFor(rec, false);
+        }
+
         mark.addEventListener('click', (e) => {
           e.stopPropagation();
-          const open = pop.classList.toggle('show');
-          mark.setAttribute('aria-expanded', open ? 'true' : 'false');
-          slide.querySelectorAll('.gcar-callout-pop').forEach((p) => { if (p !== pop) { p.classList.remove('show'); p.style.transform = ''; } });
-          slide.querySelectorAll('.gcar-dot-mark').forEach((m) => { if (m !== mark) m.setAttribute('aria-expanded', 'false'); });
-          ties.forEach((other) => { if (other.pop !== pop) setTiedFor(other, false); });
-          setTiedFor(t, open);
+          const wasOpen = pop.classList.contains('show');
+          ties.forEach((other) => { if (other !== t) closeCallout(other); });
+          if (wasOpen) {
+            closeCallout(t);
+          } else {
+            pop.classList.add('show');
+            mark.setAttribute('aria-expanded', 'true');
+            setTiedFor(t, true);
+          }
         });
 
-        mark.addEventListener('mouseenter', () => setTiedFor(t, true));
-        mark.addEventListener('mouseleave', () => { if (!pop.classList.contains('show')) setTiedFor(t, false); });
+        // Dismissible by clicking the card itself, or (via the document
+        // listener below) by clicking anywhere else.
+        pop.addEventListener('click', (e) => { e.stopPropagation(); closeCallout(t); });
 
         slide.append(mark, pop);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!slide.classList.contains('active')) return;
+        const open = ties.filter((rec) => rec.pop.classList.contains('show'));
+        if (!open.length) return;
+        const insideAny = open.some((rec) => rec.pop.contains(e.target) || rec.mark.contains(e.target));
+        if (!insideAny) open.forEach((rec) => {
+          rec.pop.classList.remove('show');
+          rec.pop.style.transform = '';
+          rec.mark.setAttribute('aria-expanded', 'false');
+          rec.tie.classList.remove('visible');
+          rec.tieDot.classList.remove('visible');
+        });
       });
 
       const onResize = () => ties.forEach((t) => {
@@ -213,12 +241,91 @@ window.GCar = (function () {
       frame.style.aspectRatio = steps[idx].ratio || '16 / 10.2';
     }
 
-    prevBtn.addEventListener('click', () => show(idx - 1));
-    nextBtn.addEventListener('click', () => show(idx + 1));
+    // Every input method (buttons, keys, swipe, caption-tap) converges on
+    // this one step function rather than each reimplementing idx +/- 1.
+    function step(delta) { show(idx + delta); }
+
+    prevBtn.addEventListener('click', () => step(-1));
+    nextBtn.addEventListener('click', () => step(1));
     root.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') { show(idx - 1); e.preventDefault(); }
-      if (e.key === 'ArrowRight') { show(idx + 1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
     });
+
+    let swipeX = null, swipeY = null;
+    viewport.addEventListener('touchstart', (e) => {
+      const t0 = e.touches[0];
+      swipeX = t0.clientX; swipeY = t0.clientY;
+    }, { passive: true });
+    viewport.addEventListener('touchend', (e) => {
+      if (swipeX == null) return;
+      const t0 = e.changedTouches[0];
+      const dx = t0.clientX - swipeX, dy = t0.clientY - swipeY;
+      swipeX = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+    });
+
+    // Tapping the caption also advances — unless the tap is the tail end of
+    // a text selection drag, or lands on an inline link (which navigates on
+    // its own).
+    caption.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      if (window.getSelection().toString().length) return;
+      step(1);
+    });
+
+    // Ghost chevrons: a faint, self-dismissing hint that the viewport's
+    // edges are navigable. Fades in on pointer proximity (or immediately on
+    // first focus if the pointer is already there), fades out after a dwell
+    // if untouched, and won't re-trigger at the same edge until a cooldown
+    // passes — discoverable without being persistent or spammy.
+    (function ghostChevrons() {
+      const EDGE = 64, DWELL_MS = 2200, COOLDOWN_MS = 3500;
+      const mk = (side, glyph) => {
+        const el = document.createElement('div');
+        el.className = 'gcar-ghost gcar-ghost-' + side;
+        el.setAttribute('aria-hidden', 'true');
+        el.textContent = glyph;
+        viewport.append(el);
+        return el;
+      };
+      const els = { left: mk('left', '‹'), right: mk('right', '›') };
+      const st = { left: { shown: false, timer: null, cooldownUntil: 0 }, right: { shown: false, timer: null, cooldownUntil: 0 } };
+
+      function show1(side) {
+        const s = st[side];
+        if (s.shown || Date.now() < s.cooldownUntil) return;
+        if ((side === 'left' && prevBtn.disabled) || (side === 'right' && nextBtn.disabled)) return;
+        s.shown = true;
+        els[side].classList.add('show');
+        clearTimeout(s.timer);
+        s.timer = setTimeout(() => hide1(side), DWELL_MS);
+      }
+      function hide1(side) {
+        const s = st[side];
+        if (!s.shown) return;
+        s.shown = false;
+        els[side].classList.remove('show');
+        s.cooldownUntil = Date.now() + COOLDOWN_MS;
+        clearTimeout(s.timer);
+      }
+
+      let lastPointer = null;
+      viewport.addEventListener('pointermove', (e) => {
+        lastPointer = e;
+        const r = viewport.getBoundingClientRect();
+        (e.clientX - r.left <= EDGE) ? show1('left') : hide1('left');
+        (r.right - e.clientX <= EDGE) ? show1('right') : hide1('right');
+      });
+      viewport.addEventListener('pointerleave', () => { hide1('left'); hide1('right'); });
+
+      root.addEventListener('focus', () => {
+        if (!lastPointer) return;
+        const r = viewport.getBoundingClientRect();
+        if (lastPointer.clientX - r.left <= EDGE) { st.left.cooldownUntil = 0; show1('left'); }
+        if (r.right - lastPointer.clientX <= EDGE) { st.right.cooldownUntil = 0; show1('right'); }
+      });
+    })();
 
     show(0);
     return { show };

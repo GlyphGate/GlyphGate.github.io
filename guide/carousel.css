@@ -51,8 +51,20 @@
   .gcar-tie-dot.visible { animation-name: gcar-tie-dot-breathe; }
   @keyframes gcar-tie-dot-breathe { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
 
-  .gcar-caption { padding: var(--s3) var(--s4) 0; color: var(--dim); font-size: 13.5px; min-height: 2.6em; }
+  .gcar-caption { padding: var(--s3) var(--s4) 0; color: var(--dim); font-size: 13.5px; min-height: 2.6em; cursor: pointer; }
   .gcar-caption strong { color: var(--text); }
+
+  /* Ghost chevrons: a faint edge-proximity hint that the viewport is
+     navigable, not a persistent control — see carousel.js's ghostChevrons(). */
+  .gcar-ghost {
+    position: absolute; top: 50%; transform: translateY(-50%); width: 2rem; height: 2rem;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: var(--raised); border: 1px solid var(--line); color: var(--text);
+    font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .18s ease; z-index: 6;
+  }
+  .gcar-ghost-left { left: 0.5rem; }
+  .gcar-ghost-right { right: 0.5rem; }
+  .gcar-ghost.show { opacity: .55; }
 
   .gcar-foot { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4) var(--s4); }
   .gcar-nav-btn {
@@ -64,10 +76,8 @@
   .gcar-dots { display: flex; gap: var(--s2); flex: 1; justify-content: center; }
   .gcar-dotbtn { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--line-strong); border: none; cursor: pointer; padding: 0; }
   .gcar-dotbtn.active { background: var(--accent); width: 1.25rem; border-radius: 0.25rem; }
-  .gcar-hint { flex: none; font: 10.5px var(--mono); color: var(--dim); }
 
   @media (max-width: 640px) {
-    .gcar-hint { display: none; }
     .gcar-frame { aspect-ratio: 4 / 3.4; }
   }
 }
