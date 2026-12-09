@@ -45,6 +45,21 @@ open.
   Closes when a faint "ghost chevron" fades in on pointer proximity to an edge (and immediately on first
   focus if the pointer is already there), self-dismisses after a few seconds, and respects a cooldown
   before re-appearing at the same edge — without becoming a persistent or spammy UI element.
+- **C10 — `enter.html`'s splash is a hand-written info page, not the real product's animated
+  entry.** w-glyphscope flagged that the user wants the actual production `/enter` splash
+  animation (the real sign-in sequence from `hermes-sessiond`'s `web/entry/` — `page.mjs`'s
+  `renderEntry()`, `entry.css`'s ~2s keyframe timeline, `entry.js`'s motion/pointer logic), not
+  necessarily instead of the demo's own "Before you open it" three-info-point content, but
+  composed with it somehow. w-glyphscope's own recommendation: render the real page
+  (`renderEntry()` + the same two asset files) fed a demo model (`intro.enabled: true`, fake/real
+  product data — `web/product/default.json`'s product is already named "GlyphScope"), rather than
+  reimplementing the animation from a description. This is a static GitHub Pages site with no
+  server, so `renderEntry()`'s output needs to be generated once (at authoring time, not
+  per-request) and `entry.js`'s POST-on-submit swapped for a plain link into `glyphscope/index.html`
+  (there is no real sign-in backend to post to here). Closes when `enter.html` plays the real
+  animated sequence (ported faithfully, not reimplemented) and still carries the demo's own
+  "Before you open it" info content somewhere in the flow, with nothing lost from either.
+
 ## Closed
 
 - **C9 — every guide page's own nav bar links straight into the demo, bypassing `enter.html`'s
