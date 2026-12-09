@@ -62,6 +62,23 @@ open.
 
 ## Closed
 
+- **C10 — `enter.html`'s splash is now the real product's animated entry.** Ported
+  `hermes-sessiond`'s `web/entry/page.mjs` (`renderEntry()`), `entry.css` and `entry.js` verbatim
+  (`enter/assets/entry.css`, `enter/assets/entry.js`); a one-time build script
+  (`build-entry.mjs`, run at authoring time, not committed as a site asset) renders the real page
+  with a demo model built from the real product's own `product/default.json` (GlyphScope's actual
+  mark, theme and tagline), with demo-flavored panel copy ("Live demo" / the real tagline /
+  "Real app, sample data.", "One session, eleven children.", "Four ways to read it."). Two
+  adaptations, done on the rendered output rather than by touching the vendored files: the form's
+  `method="post"` became `method="get"` (no sign-in backend on a static host — the button
+  navigates straight to `glyphscope/index.html`, playing the real exit animation first), and no
+  CSP headers (GitHub Pages can't set response headers). Sequencing: the real animated splash
+  plays first, full-viewport, with its own "Enter the demo" CTA; a bobbing "three things first"
+  cue scrolls to the original, unchanged "Before you open it" three-step info content and its own
+  CTA directly below, on the same page. Both verified live in the browser: the button's click
+  triggers the real exit transition then navigates to the demo, and the scroll cue reveals the
+  full original info section intact. Nothing lost from either side.
+
 - **C9 — every guide page's own nav bar links straight into the demo, bypassing `enter.html`'s
   splash.** The root `index.html`'s own CTAs correctly point at `enter.html`, and `enter.html` itself
   shows the "Before you open it" splash (sample data / dispatched children / switching views, "Enter

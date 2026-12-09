@@ -1,9 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-intro="on" data-kind="click">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
 <title>Before you open the demo — GlyphScope</title>
+<link rel="icon" href="data:," />
+<!-- The hero below is the real product's own /enter splash (hermes-sessiond's web/entry/page.mjs
+     renderEntry(), ported with its entry.css/entry.js verbatim — see CONCERNS.md C10). Its theme
+     layer, generated from the real product's default theme tokens, is the same cascade-layer
+     system as css/tokens.css, so both can live on one page without clashing. -->
+<style>@layer tokens, theme, entry;
+@layer theme {
+:root{--h-steel:212;--s-steel:12%;--h-accent:148;--s-accent:58%}
+}</style>
+<link rel="stylesheet" href="enter/assets/entry.css" />
+<script type="module" src="enter/assets/entry.js"></script>
 <link rel="stylesheet" href="css/tokens.css?v=5" />
 <link rel="stylesheet" href="css/site.css?v=6" />
 <style>
@@ -18,9 +30,53 @@
   .enter-step p { margin: 0; color: var(--dim); font-size: 13.5px; }
   .enter-cta { max-width: 640px; margin: var(--s6) auto 0; padding: var(--s4) var(--s6) 0; text-align: center; }
   .enter-skip { display: block; margin-top: var(--s3); color: var(--dim); font-size: 12.5px; }
+  .more-cue {
+    position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 2;
+    color: var(--dim, hsl(212 11% 66%)); font: 12px var(--mono, monospace); letter-spacing: .04em;
+    text-decoration: none; opacity: .75; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .more-cue:hover { opacity: 1; }
+  .more-cue svg { width: 14px; height: 14px; animation: more-cue-bob 1.8s ease-in-out infinite; }
+  @keyframes more-cue-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 </style>
 </head>
 <body>
+<div class="backdrop" aria-hidden="true"></div>
+<main class="entry">
+<section class="stage" aria-labelledby="entry-name">
+<div class="hud hud-top" aria-hidden="true"><svg class="hud-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 4 56 18V46L32 60 8 46V18Z"/><path d="M32 20 44 32 32 44 20 32Z"/></svg><span class="hud-short">GS</span><span class="hud-rule"></span></div>
+<div class="scope" aria-hidden="true"><div class="scope-drift"><div class="scope-zoom">
+<div class="glow"></div>
+<svg class="ring ring-a" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false"><circle r="98" class="hair"/><circle r="93" pathLength="360" class="ticks"/><circle r="91.5" pathLength="360" class="majors"/></svg>
+<svg class="ring ring-b" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false"><circle r="78" pathLength="360" class="lock"/><circle r="74" pathLength="360" class="dash"/></svg>
+<svg class="ring ring-c" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false"><circle r="52" class="hair"/><path class="cross" d="M-100 0H-60M60 0H100M0-100V-60M0 60V100"/><circle r="36" pathLength="360" class="fine"/></svg>
+<div class="sweep"></div>
+<div class="blip b1"></div><div class="blip b2"></div><div class="blip b3"></div>
+<svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 4 56 18V46L32 60 8 46V18Z" pathLength="1" class="p p0"/><path d="M32 20 44 32 32 44 20 32Z" pathLength="1" class="p p1"/></svg>
+</div></div></div>
+<div class="brand">
+<h1 id="entry-name" class="name" data-fit="s">GlyphScope</h1>
+<span class="scan" aria-hidden="true"></span>
+<p class="tagline">Every session, in focus.</p>
+</div>
+<div class="hud hud-foot" aria-hidden="true"><span class="readout" data-readout>+0.000 +0.000</span></div>
+</section>
+<section class="panel" aria-labelledby="entry-headline">
+<div class="panel-inner">
+<p class="eyebrow">Live demo</p>
+<h2 id="entry-headline" class="headline">Every session, in focus.</h2>
+<ul class="lines"><li class="l0">Real app, sample data.</li><li class="l1">One session, eleven children.</li><li class="l2">Four ways to read it.</li></ul>
+<form class="access" method="get" action="glyphscope/index.html" data-provider="demo">
+<button class="go" type="submit"><span class="go-label">Enter the demo</span><svg class="go-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span class="go-sheen" aria-hidden="true"></span></button>
+</form>
+</div>
+</section>
+</main>
+<a class="more-cue" href="#before-you-open-it">three things first<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+<div class="veil" aria-hidden="true"><span class="veil-line"></span></div>
+<p class="entering" role="status" data-entering="Opening"></p>
+
+<div id="before-you-open-it">
 <nav class="site-nav">
   <a class="brand" href="index.html"><span class="mark"></span>GlyphScope</a>
   <div class="links">
@@ -69,5 +125,6 @@
 </div>
 
 <footer class="footer" style="margin-top: 3rem;">GlyphScope · a dashboard for watching agent sessions work</footer>
+</div>
 </body>
 </html>
