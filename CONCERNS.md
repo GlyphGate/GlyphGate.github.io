@@ -79,6 +79,16 @@ open.
   triggers the real exit transition then navigates to the demo, and the scroll cue reveals the
   full original info section intact. Nothing lost from either side.
 
+  Revised after a follow-up clarification: the splash belongs behind the page's own existing
+  "Enter the demo →" button (the one inside "Before you open it"), not auto-playing above it.
+  `#splash` (the ported hero) now starts `hidden`; the "Before you open it" info content is the
+  page's default, visible content again. Clicking "Enter the demo →" hides the info content and
+  un-hides `#splash` — since its CSS animations hadn't run while `hidden`, the intro plays from
+  frame 0, same as a real load of `/enter`. The splash's own real button (entry.js, untouched)
+  then does the actual exit transition and navigation. "or skip straight in" is left as a true
+  instant bypass, unchanged. Verified live end to end: info page -> click Enter the demo -> splash
+  plays -> click its button -> real exit transition -> lands in glyphscope/index.html.
+
 - **C9 — every guide page's own nav bar links straight into the demo, bypassing `enter.html`'s
   splash.** The root `index.html`'s own CTAs correctly point at `enter.html`, and `enter.html` itself
   shows the "Before you open it" splash (sample data / dispatched children / switching views, "Enter

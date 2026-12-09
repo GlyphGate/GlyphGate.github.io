@@ -30,17 +30,11 @@
   .enter-step p { margin: 0; color: var(--dim); font-size: 13.5px; }
   .enter-cta { max-width: 640px; margin: var(--s6) auto 0; padding: var(--s4) var(--s6) 0; text-align: center; }
   .enter-skip { display: block; margin-top: var(--s3); color: var(--dim); font-size: 12.5px; }
-  .more-cue {
-    position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 2;
-    color: var(--dim, hsl(212 11% 66%)); font: 12px var(--mono, monospace); letter-spacing: .04em;
-    text-decoration: none; opacity: .75; display: flex; flex-direction: column; align-items: center; gap: 2px;
-  }
-  .more-cue:hover { opacity: 1; }
-  .more-cue svg { width: 14px; height: 14px; animation: more-cue-bob 1.8s ease-in-out infinite; }
-  @keyframes more-cue-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+  #splash[hidden] { display: none; }
 </style>
 </head>
 <body>
+<div id="splash" hidden>
 <div class="backdrop" aria-hidden="true"></div>
 <main class="entry">
 <section class="stage" aria-labelledby="entry-name">
@@ -72,9 +66,9 @@
 </div>
 </section>
 </main>
-<a class="more-cue" href="#before-you-open-it">three things first<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 <div class="veil" aria-hidden="true"><span class="veil-line"></span></div>
 <p class="entering" role="status" data-entering="Opening"></p>
+</div>
 
 <div id="before-you-open-it">
 <nav class="site-nav">
@@ -120,11 +114,24 @@
 </div>
 
 <div class="enter-cta">
-  <a class="btn" href="glyphscope/index.html">Enter the demo →</a>
+  <a class="btn" id="enter-demo-cta" href="glyphscope/index.html">Enter the demo →</a>
   <a class="enter-skip" href="glyphscope/index.html">or skip straight in</a>
 </div>
 
 <footer class="footer" style="margin-top: 3rem;">GlyphScope · a dashboard for watching agent sessions work</footer>
 </div>
+
+<script>
+// "Enter the demo" shows the real animated /enter splash (ported verbatim in #splash,
+// entry.js untouched) before it navigates on, instead of jumping straight to the dashboard.
+// #splash starts `hidden`, so its CSS animations haven't run yet; unhiding it plays the intro
+// from frame 0, same as a real load of /enter. The splash's own button (wired by entry.js)
+// then does the real exit transition and navigation -- nothing reimplemented here.
+document.getElementById('enter-demo-cta').addEventListener('click', (e) => {
+  e.preventDefault()
+  document.getElementById('before-you-open-it').style.display = 'none'
+  document.getElementById('splash').hidden = false
+})
+</script>
 </body>
 </html>
