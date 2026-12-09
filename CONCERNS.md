@@ -45,20 +45,20 @@ open.
   Closes when a faint "ghost chevron" fades in on pointer proximity to an edge (and immediately on first
   focus if the pointer is already there), self-dismisses after a few seconds, and respects a cooldown
   before re-appearing at the same edge — without becoming a persistent or spammy UI element.
+## Closed
+
 - **C9 — every guide page's own nav bar links straight into the demo, bypassing `enter.html`'s
   splash.** The root `index.html`'s own CTAs correctly point at `enter.html`, and `enter.html` itself
   shows the "Before you open it" splash (sample data / dispatched children / switching views, "Enter
   the demo →"). But all four guide pages (`guide/overview.html`, `guide/tenants.html`,
-  `guide/assertion.html`, `guide/isolation.html`) carry a sticky nav bar whose own "Open the live demo
-  →" button links directly to `../glyphscope/index.html` — skipping `enter.html` entirely — and
-  `overview.html`/`isolation.html` each have a second inline CTA doing the same
+  `guide/assertion.html`, `guide/isolation.html`) carried a sticky nav bar whose own "Open the live
+  demo →" button linked directly to `../glyphscope/index.html` — skipping `enter.html` entirely — and
+  `overview.html`/`isolation.html` each had a second inline CTA doing the same
   ("See it with a real session's shape →", "See a session with dispatched children in a live demo →").
-  `glyphscope/index.html` itself (checked, including `demo-shim.js`) has no first-load intro of its
-  own, so a visitor who reads a guide page first and clicks its nav CTA — a very natural path — lands
-  straight in the dashboard with none of the splash's context. This is most likely what the "demo
-  doesn't have the splashpage on the enter flow" report was pointing at: not that the splash is gone,
-  but that several real entry paths route around it. Closes when every guide-page link that currently
-  points at `glyphscope/index.html` points at `enter.html` instead (or `enter.html` gains a `?from=`
-  so a guide page can send the visitor on to the right spot after the splash), and `enter.html`'s own
-  "or skip straight in" link is confirmed as an intentional skip rather than another instance of this
-  gap.
+  `glyphscope/index.html` itself has no first-load intro of its own, so a visitor who reads a guide
+  page first and clicks its nav CTA — a very natural path — landed straight in the dashboard with
+  none of the splash's context. Closed: all six links across the four guide pages now point at
+  `../enter.html` instead. No `?from=` forwarding param added — scope decision was to keep it simple,
+  since every guide page just wants the standard demo entry, not a specific landing page afterward.
+  `enter.html`'s own "or skip straight in" link is confirmed intentional (an opt-out after the splash
+  has already been seen once), not another instance of this gap, and was left alone.
